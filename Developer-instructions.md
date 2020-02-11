@@ -110,22 +110,43 @@ Software name, software parameters names and directory names are controlled trou
 * follow the naming convention described in the table below
 * are not already reserved for other placement software already supported in PEWO
 
-After addition to PEWO, these names will be reserved and used troughout the workflows for your software.
+After addition to PEWO, these names will be reserved, used troughout the workflows and associated to your software.
 
-| category | rules | regexp | allowed | forbidden | already reserved in PEWO v1 |
-|---|---|---|---|---|
-| software | lowercase, not numerical, not special characters  | [a-z]+ | mysoft | my_soft, Mysoft, mysoft1, my-soft | epa, epang, pplacer, rappas, apples | epa, epang, pplacer, rappas, apples  |
-| software parameter | lowercase, not numerical, no special characters | [a-z]+ | size, wx, l, p, set, ... | Size, w1, l-p, p-34, ... | 
+| category | rules | regexp | allowed | forbidden | already reserved in PEWO |
+|---|---|---|---|---|---|
+| software | lowercase, not numerical, no special characters  | [a-z]+ | mysoft | my_soft, Mysoft, mysoft1, my-soft, ... | epa, epang, pplacer, rappas, apples |
+| software parameter | lowercase,not numerical,no special characters | [a-z]+ | size, wx, l, p, set, ... | Size, w1, l-p, p-34, ... | g, h, bigg, ms, sb, mp, k, o, red, ar, m, c |
 
 Note that only software parameters having an influence on placement results deserves to be reserved. Parameters related for instance to verbosity, output/input formats, threads... have no influcence and are parameters combinations that should not be tested in PEWO workflows.
 
-Some examples:
+**Some examples:**
+
+* **EPA:** An alignment-based method. While the alignment method will influence the placement, let's focus on the placement itself.
+
+The -g command-line matters define the proportion of branch that will be optimized, this influcences placement results. We reserved the names "epa" and the parameter "g".
+
+* **EPA-ng:** An alignment-based method. While the alignment method will influence the placement, let's focus on the placement itself.
+
+It offers 4 modes to accelerate placement via different heuristics. We reserved the name "epang" and the parameter "h" (heuristic). Then: 
+* heuristic 1 is a reimplementation of EPA approach, controlled by command line option -g . As this parameter is exactly the same as in EPA, we do not need to reserve a novel parameter name. "g" is already reserved.
+* heuristic 2 is a novel, faster alternative, search depth being controlled by option -G . We reserve parameter name "bigg" (read "big G").
+* heuristic 3 is a reimplementation of pplacer approach, however its parameters cannot be tuned via command-line. No parameter name to reserve.
+* heuristic 4 is, in fact, "no heuristics" (heuristics deactivated. No parameter name to reserve.
+
+* **RAPPAS:** An alignment-free, phylo-kmer base method, working in two phases: database (DB) construction and placement itself. We reserve the name "rappas", then several steps have an influence on placements.
+
+* reference alignment columns filtering (impacts k-mer based approaches): options --reduction of its command-line. We reserved the parameter "red".
+* which software is used for ancestral reconstruction (rappas supports Phyml, PAML & RAxML-ng): option -b in its command-line, but to be more explicit we reserved the parameter name "ar".
+* parameters related to phylo-kmer database itself: options -k and -o . We reserved the parameters "k" and "o".
+
+**At the end**, we reserved the following set of software name | parameter names:
+* epa | g
+* epang | h, g, bigg
+* rappas | red, ar, k, o
 
 
-** An internal software name **
-Lower case only, no numerical or special characters (including _)
+### 3) Placement Snakemake rule 
 
-### 3) Snakemake rule 
 
 ### 4) Optional: visualisation 
 
