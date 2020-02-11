@@ -54,7 +54,7 @@ Current PEWO source tree:
 
 ## Using your own placement software in PEWO
 
-### 1) Environment extension
+### 1) PEWO environment extension
 
 ** Early development stages **
 
@@ -103,9 +103,23 @@ dependencies:
      - [...]
 ```
 
-### 2) Vocabulary extension
+### 2) PEWO vocabulary extension
 
-Software name, software parameters names and directory names are controlled troughout PEWO sources. Before building a snakemake rule for your placement software, you need to determine the following:
+Software name, software parameters names and directory names are controlled troughout PEWO sources. Before building a snakemake rule for your placement software, you need to determine several names that:
+
+* follow the naming convention described in the table below
+* are not already reserved for other placement software already supported in PEWO
+
+After addition to PEWO, these names will be reserved and used troughout the workflows for your software.
+
+| category | rules | regexp | allowed | forbidden | already reserved in PEWO v1 |
+|---|---|---|---|---|
+| software | lowercase, not numerical, not special characters  | [a-z]+ | mysoft | my_soft, Mysoft, mysoft1, my-soft | epa, epang, pplacer, rappas, apples | epa, epang, pplacer, rappas, apples  |
+| software parameter | lowercase, not numerical, no special characters | [a-z]+ | size, wx, l, p, set, ... | Size, w1, l-p, p-34, ... | 
+
+Note that only software parameters having an influence on placement results deserves to be reserved. Parameters related for instance to verbosity, output/input formats, threads... have no influcence and are parameters combinations that should not be tested in PEWO workflows.
+
+Some examples:
 
 
 ** An internal software name **
