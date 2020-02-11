@@ -136,20 +136,83 @@ It offers 4 modes to accelerate placement via different heuristics. We reserved 
 
 attributing a parameter defining the heuristic will allow to test the influence of -g and -G parameters values (in heuristics 1 and 2 respectively), but also to produces statistics comparing EPA-ng to itself, in its different heuristics. 
 
-* **RAPPAS:** An alignment-free, phylo-kmer base method, working in two phases: database (DB) construction and placement itself. We reserve the name "rappas", then several steps have an influence on placements.
+* **RAPPAS:** An alignment-free, phylo-kmer base method, working in two phases: database (DB) construction and placement itself.
 
-* reference alignment columns filtering (impacts k-mer based approaches): options --reduction of its command-line. We reserved the parameter "red".
-* which software is used for ancestral reconstruction (rappas supports Phyml, PAML & RAxML-ng): option -b in its command-line, but to be more explicit we reserved the parameter name "ar".
-* parameters related to phylo-kmer database itself: options -k and -o . We reserved the parameters "k" and "o".
+We reserve the name "rappas", but then several steps of its algorithm have an influence on its placements.
 
-**At the end**, we reserved the following set of software name | parameter names:
+* reference alignment columns filtering (impactful on a k-mer based approach): controlled by option --ratio-reduction. We reserved the parameter "red".
+* which software is used for ancestral reconstruction: controlled by option -b. But to be more explicit we associated and reserved the parameter name "ar".
+* parameters related to phylo-kmer database: options -k and -o . We reserved the parameter names "k" and "o".
+
+**At the end**, we reserved the following set of "software name" | "parameter names" :
 
 * epa | g
 * epang | h, g, bigg
 * rappas | red, ar, k, o
 
+### 3) Report reserved parameters in the configuration file
+
+PEWO loads workflow configuration from a single file `config.yaml` located at the root of the PEWO package. Following the model of the file already available in PEWO, add a section for your software. This section should briefly describe the software, which parameters influence placement results and which values should be associated to these parameters. 
+
+**Some rules:**
+* The `config.yaml` file is **intended to be readable by anyone**, not only bioinformaticians or computer scientists ! Do not forget to cite software !
+
+** Example **
+
+```
+config_apples:
+
+  #apples placements are based on distance computations between the query and the reference tree
+  #it allows different "methods" to compute these distance and different "criteria" to selection the best placement.
+  #(Balaban et al, 2019 ; doi: 10.1093/sysbio/syz063)
+
+  #List of weighted least squares method to test.
+  #Possible values are:
+  # OLS: k=0 ordinary least square (Cavalli-Sforza and Edwards 1967)
+  # FM : k=2 (Fitch and Margoliash, 1967)
+  # BE : k=1 (Beyer et al., 1974)
+  #methods: ["OLS","FM","BE"]
+  #!warning, be sure to set methods VALUES as UPPER CASE
+  methods: [OLS,BE]
+
+  #List of placement criterion to test.
+  #Possible values are:
+  # MLSE: Least Squares Phylogenetic Placement
+  # ME : Minimum Evolution
+  # HYBRID : MLSE then ME
+  #criteria: ["MLSE","ME","HYBRID"]
+  #!warning, be sure to set criteria VALUES as UPPER CASE
+  criteria: [MLSE,ME,HYBRID]
+```
+Here we explicitely indicate that "apples" can be configured with two parameters, which accepts precise values.
+ 
 
 ### 3) Placement Snakemake rule 
+
+Now that names are reserved for your placement software, it is time to build a Snakemake rule parametrizing its launch in PEWO workflows.
+
+**First, register the reserved names**
+
+In python file `pewo/software.py`, add a line corresponding to your reserved name in class PlacementSoftware with the following template (respect the UPPERCASE = "lowercase" approach):
+:
+
+```
+class PlacementSoftware(Enum):
+    EPA = "epa"
+    EPANG = "epang"
+    [...]
+    MYSOFT = "mysoft"
+```
+
+In python file `pewo/templates.py`, locate function get_output_template_args() 
+
+```
+class Parameters(Enum):
+    EPA = ["g"]
+    EPANG = ["h","g","bigg"]
+    [...]
+    MYSOFT = ["lorem","ipsum"]
+```
 
 
 ### 4) Optional: visualisation 
