@@ -15,10 +15,10 @@ Its code is organized as follows:
   |  |_ alignment       alignment functions
   |  |_ io              input files functions
   |  |_ likelihood      likelihood procedure functions
-  |_ scripts            non-python scripts (ultimately, will be rewritten as python packages)
-  |  |_ R               R scripts, currently used to plot results
-  |  |_ java            java functions, currently used in some tree manipulation operations
-  |_ dataset            benchmark datasets (aggregated from pplacer, epa-ng or rappas papers)
+  |_ scripts            non-python scripts used in PEWO
+  |  |_ R               R scripts, (results plots)
+  |  |_ java            java sources, (tree manipulation)
+  |_ dataset            benchmark datasets (aggregated from placement papers)
 ```
 
 ## Contribution rules:
