@@ -78,7 +78,7 @@ PEWO dependancies are controlled via conda and pip, with several advantages:
 
 If your software is available on a conda channel, just add the corresponding channel and the package name to the PEWO environment definition, which is located in `env/environement.yaml` . For instance, adding RAPPAS required to add the following lines (APPLES is currently not available on any conda channel):
 
-```
+```yaml
 name: PEWO
 channels:
   - bioconda
@@ -92,7 +92,7 @@ dependencies:
 
 APPLES can be installed as a _pip_ package. Conda allows pip environment encapsulation, so the package will be indirectly installed in the conda environment. For instance, adding APPLES requires:
 
-```
+```yaml
 name: PEWO
 channels:
   - [...]
@@ -150,16 +150,61 @@ We reserve the name "rappas", but then several steps of its algorithm have an in
 * epang | h, g, bigg
 * rappas | red, ar, k, o
 
-### 3) Report reserved parameters in the configuration file
+** Adding APPLES **
+
+APPLES provide two parameters which are important for placements:
+* weighted least squares methods, option -m , with possible values being "OLS", "FM" &"BE".
+* placement criterion, option -c , with possible values being "MLSE", "ME" & "HYBRID".
+
+Consequently, we decide to reserve the following names:
+
+* apples | m, c
+
+
+
+### 3) Configuration file
 
 PEWO loads workflow configuration from a single file `config.yaml` located at the root of the PEWO package. Following the model of the file already available in PEWO, add a section for your software. This section should briefly describe the software, which parameters influence placement results and which values should be associated to these parameters. 
 
 **Some rules:**
+
 * The `config.yaml` file is **intended to be readable by anyone**, not only bioinformaticians or computer scientists ! Do not forget to cite software !
+* Parameter names in config.yaml do not necessarily match the parameters names reserved previously (they often don't). By all means, they should human-readable and intuitive. The association between those "human-readable" version and "reserved parameter names" defined in previous section will be set in next section.
+* Parameters values have to match the [A-Z0-9.]+ pattern, meaning at least one only upper case letter, numericals and only . allowed as special character. In practice, this means that values are either a string, an int or a float, as you would write them in a command-line.
 
 ** Example **
 
+Short version:
+```yaml
+config_epa:
+  #float in ]0,1]
+  G: [0.01]
+
+[...]
+
+config_apples:
+  #methods available via option -m : [OLS,FM,BE]
+  methods: [OLS,BE]
+  #criteria available via option -c : [MLSE,FM,BE]
+  criteria: [MLSE,ME,HYBRID]
 ```
+
+Final, explicit version:
+```yaml
+config_epa:
+
+  #EPA is alignment-based and uses a ML evaluation of the placement.
+  #it uses a 2-step heuristic:
+  # 1) rapid ML evaluation after insertion in the midpoint of each branch
+  # 2) full optimization for top scoring branch selected at step 1.
+  #(Berger et al, 2011 ; doi: 10.1093/sysbio/syr010)
+
+  #proportion of top scoring branch for which full optimization is computed
+  #float in ]0,1]
+  G: [0.01]
+
+  [...]
+
 config_apples:
 
   #apples placements are based on distance computations between the query and the reference tree
@@ -184,12 +229,13 @@ config_apples:
   #!warning, be sure to set criteria VALUES as UPPER CASE
   criteria: [MLSE,ME,HYBRID]
 ```
-Here we explicitely indicate that "apples" can be configured with two parameters, which accepts precise values.
+
+Here we explicitely write that "apples" placements will depend on a "methods" and "criteria", and they accepts a precise set of values. Future user can get an on which parameters can be tested just by reading the `config.yaml` file.
  
 
-### 3) Placement Snakemake rule 
+### 3) Snakemake rule 
 
-Now that names are reserved for your placement software, it is time to build a Snakemake rule parametrizing its launch in PEWO workflows.
+Now that names are reserved for your placement software and that the config file can be used to set which values can be testes, it is time to build a Snakemake rule automatizing the launch of APPLES in the different PEWO workflows.
 
 **First, register the reserved names**
 
@@ -201,18 +247,68 @@ class PlacementSoftware(Enum):
     EPA = "epa"
     EPANG = "epang"
     [...]
-    MYSOFT = "mysoft"
+    APPLES = "apples"
 ```
 
-In python file `pewo/templates.py`, locate function get_output_template_args() 
+In python file `pewo/templates.py`, locate function get_output_template_args(). Add the association between "human-readable" parameter names (config.yaml file) and "reserved" parameters names.
+
+```python
+if software == PlacementSoftware.EPA:
+     template_args["gepa"] = config["config_epa"]["G"]
+[...]
+elif software == PlacementSoftware.APPLES:
+     template_args["m"] = config["config_apples"]["methods"]
+     template_args["c"] = config["config_apples"]["criteria"]
+```
+
+Finally, create the placement rule itself. The way you design your rule will mostly depend on the algorithm behind your placement software. The following inputs/outputs are managed at PEWO level (see @results_structure):
+* input alignment
+* input tree
+* input queries
+* input alignment+queries (via hmmalign)
+* output jplace
+
+You may need more than one rule, in particular if there is intermediary steps, like, in the case of RAPPAS, launching an extenral software of ancestral reconstruction and building a database.
+
+In the case of APPLES, we have however a fast case as in a single command-line, we can set a) as input the alignment containing both reference alignment + queries aligned to it, and b) the output jplace result.
+
+The rule will follow the following template:
+
+```python
+rule placement_mysoft:
+    input:
+        # a function or list of files
+        hmm = path_to_hmm_alignment,
+        t = path_to_reference_tree
+    output:
+        #a function returning list of expected outputs
+        out = _get_epa_placement_output()
+    log:
+        #use this function
+        get_log_template(config, PlacementSoftware.EPA)
+    benchmark:
+        repeat(config["workdir"]+"/benchmarks/{pruning}_r{length}_g{gepa}_epa_benchmark.tsv", config["repeats"])
+    version: "1.0"
+    params:
+        #any parameters used in execution
+        maxp = ...
+        minlwr = ...
+        [...]
+    shell:
+        # the command-line itself, generalised using previous fields
+        """
+        raxmlHPC-SSE3 -f v \
+                      --epa-keep-placements={params.maxp} \
+                      --epa-prob-threshold={params.minlwr} \
+                      -G {wildcards.bigg} \
+                      -s {input.hmm} \
+                      -t {input.t} \
+                      &> {log}
+        """
 
 ```
-class Parameters(Enum):
-    EPA = ["g"]
-    EPANG = ["h","g","bigg"]
-    [...]
-    MYSOFT = ["lorem","ipsum"]
-```
+
+
 
 
 ### 4) Optional: visualisation 
