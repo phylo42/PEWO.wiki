@@ -2,82 +2,118 @@
 
 ## PEWO package directories
 
-PEWO is based on python 3 and mixes a) python packages, b) snakemake rules and 3) diverse R and java accessory scripts, mainly related to visualisation.
+PEWO mixes : 
+a) python packages
+b) snakemake rules 
+c) some accessory scripts in other languages
 
-Its code is organized as follows:
+All these components are to placed in specific directories. 
+Directories important to the addition of a new placement software are hilighted by * .
+
+Current PEWO source tree:
 
 ```
 ./PEWO_workflow
+  |
   |_ demos              pre-configured demonstration workflows, used in tutorials
+  |
   |_ envs               conda environment definitions
+  |
   |_ modules            snakemake rules
-  |_ pewo               pure python sub-packages developed for PEWO
+  |  |_alignment        rules calling alignment software
+  |  |_op               rules of other operations (pruning, stats, plots...)
+  |  |_placement     *  rules calling placement softwares
+  |  |_utils         *  rules input/output building functions
+  |
+  |_ pewo            *  pure python sub-packages developed for PEWO
   |  |_ alignment       alignment functions
   |  |_ io              input files functions
   |  |_ likelihood      likelihood procedure functions
+  |
   |_ scripts            non-python scripts used in PEWO
   |  |_ R               R scripts, (results plots)
   |  |_ java            java sources, (tree manipulation)
+  |
   |_ dataset            benchmark datasets (aggregated from placement papers)
 ```
 
 ## Contribution rules:
 
-* Python 3 is the coding language of PEWO and new functionnalities coded in PEWO should be implemented as novel snakemake rules in `modules/`  and novel python 3 packages in `pewo/`.
+* New PEWO functionalities are to be coded in **python 3**.
 
-* The `script/` diretory is intended to rapidly import existing piece of code that were initally written in different languages. For instance, tree pruning functions were initially coded in java (repository [PEWO_java](https://github.com/blinard-BIOINFO/PEWO_java) and are currently compiled and installed in `scripts/java/`. But 
- over time, these functions will probably be rewritten in pure python and moved to a `pewo/pruning/` python package.
+* **snakemake rules** will be placed in `modules/`  and **python 3 packages** in `pewo/`.
 
-* Use the conda and pip package managers to add new dependencies in PEWO. These repositories are becoming a standard in many application where reproducibility is key. Any useful bioinformatic tool will rapidly end-up there.
+* The **`script/` diretory** is intended to rapidly import existing **piece of code that were initally written in different languages**. For instance, tree pruning functions were initially coded in java (repository [PEWO_java](https://github.com/blinard-BIOINFO/PEWO_java) and are currently compiled and installed in `scripts/java/`. But **with time**, these functions will ultimately be **rewritten in pure python** and moved to a `pewo/`.
 
-* Rules based on binaries or sources requiring Python 2 can be used in PEWO. To do so, the corresponding snakemake rules can be associated to conda environements definitions based on python 2 (see [snakemake integrated package management](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html). The code of the rule itself has to be python 3, only the execution of the rule will be in the context of a python 2 environement. The user should then add the corresponding environment files in `envs/`. 
+* Adding **new dependancies** in PEWO is done via **conda and pip package managers**. These repositories are becoming a standard in many application where reproducibility is key. Any useful bioinformatic tool will rapidly end-up there.
 
-* PEWO is not intended to be a dataset repository, the demos/ and datasets/ directories are these mostly for demonstration purposes and sharing some of the datasets used in our manuscripts. However, if you build new workflows targetting new phylogennetic placement applications of even new demos for those appplciations, you are welcome to add new datasets (PEWO contains mostly examples related to taxonomic markers and short viral genomes).
+* Rules based on binaries or sources requiring **Python 2 can be executed in PEWO**. To do so, do not write any python 2 code, but used python 2 based environments in the corresponding snakemake rules (see [snakemake integrated package management](https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html). The corresponding environment definitions will be stored in `envs/`. 
 
-*
-
-
-## Adding your own placement software in PEWO
-
-You can code a new PEWO module to add your own placement software in the package and use existing workflows. Such addition is done in 3 steps. Below, we take as an examples the addition of the recent APPLES software (Balaban et al, 2019).
-
-### 1. Make the new software available to workflow environment
-
-The binary of your program needs to be accessible to the snakemake engine. This can be done in three different ways, the latest being more compatible with early developement stages:
-
-* **A conda package**
-
-If your software is available on a conda channel, just add the corresponding channel and the package name to the PEWO environment definition, which is located in `env/environement.yaml` . For instance, adding RAPPAS required to add the following lines:
-
-```
-name: PEWO
-channels:
-  - bioconda
-dependencies:
-  - rappas
-```
+* **PEWO is not intended to be a dataset repository**, the demos/ and datasets/ directories are these mostly for demonstration purposes and sharing some of the datasets used in our manuscripts. However, if you build new workflows targetting new phylogennetic placement applications of even new demos for those appplciations, you are welcome to add new datasets (PEWO contains mostly examples related to taxonomic markers and short viral genomes).
 
 
-* **A pip package**
+## Using your own placement software in PEWO
 
-APPLES is currently not available on any conda repository. It is however installable as a _pip_ package. Conda allows pip environment encapsulation and the package can be directly set in the conda environment. There is a dedicated pip section in `env/environment.yaml` . For instance, adding APPLES required:
+### 1) Environment extension
 
-```
-name: PEWO
-channels:
-  - bioconda
-dependencies:
-  - pip :
-     - apples
-```
+** Early development stages **
 
-* **Path to your binary**
-
-Before reaching the step of a published software, you are likely to set harcoded paths to your binary. Before launching a PEWO workflow, load the PEWO environement, then add the path to your binary in PATH.
+Before reaching the step of a published software, you are likely to use harcoded paths to your binary. Before launching PEWO workflow, load the PEWO environement, then add the path to your binary in PATH. For instance, APPLES main script can be targeted with:
 
 ```
 conda activate PEWO
-export PATH=$PATH:/path/to/binary
+export PATH=$PATH:/path/to/run_apples.py
 ```
 
-## Construction of new workflows
+** Via software repositories **
+
+Some of the purpose of PEWO are to facilitate benchmarking with different genetic markers or test the latest phylogenetic placement solutions. Using PEWO and software repository combination will remove the hurdle of setuping different software prior to the anlyses themselves. 
+
+PEWO dependancies are controlled via conda and pip, with several advantages:
+* once set via a conda environment, future users will not need to care about the installation of the phylogenetic placement software, it be automated at PEWO installation.
+* by default, always the most up-to-date version will be installed in PEWO.
+* at the opposite, you can manually set a specific phylogenetic placement software version.
+
+**Conda example**
+
+If your software is available on a conda channel, just add the corresponding channel and the package name to the PEWO environment definition, which is located in `env/environement.yaml` . For instance, adding RAPPAS required to add the following lines (APPLES is currently not available on any conda channel):
+
+```
+name: PEWO
+channels:
+  - bioconda
+  - [...]
+dependencies:
+  - rappas
+  - [...]
+```
+
+**pip example**
+
+APPLES can be installed as a _pip_ package. Conda allows pip environment encapsulation, so the package will be indirectly installed in the conda environment. For instance, adding APPLES requires:
+
+```
+name: PEWO
+channels:
+  - [...]
+dependencies:
+  - [...]
+  - pip :
+     - apples
+     - [...]
+```
+
+### 2) Vocabulary extension
+
+Software name, software parameters names and directory names are controlled troughout PEWO sources. Before building a snakemake rule for your placement software, you need to determine the following:
+
+
+** An internal software name **
+Lower case only, no numerical or special characters (including _)
+
+### 3) Snakemake rule 
+
+### 4) Optional: visualisation 
+
+
+# Construction of new workflows
