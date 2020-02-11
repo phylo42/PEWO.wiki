@@ -128,10 +128,13 @@ The -g command-line matters define the proportion of branch that will be optimiz
 * **EPA-ng:** An alignment-based method. While the alignment method will influence the placement, let's focus on the placement itself.
 
 It offers 4 modes to accelerate placement via different heuristics. We reserved the name "epang" and the parameter "h" (heuristic). Then: 
-* heuristic 1 is a reimplementation of EPA approach, controlled by command line option -g . As this parameter is exactly the same as in EPA, we do not need to reserve a novel parameter name. "g" is already reserved.
-* heuristic 2 is a novel, faster alternative, search depth being controlled by option -G . We reserve parameter name "bigg" (read "big G").
-* heuristic 3 is a reimplementation of pplacer approach, however its parameters cannot be tuned via command-line. No parameter name to reserve.
-* heuristic 4 is, in fact, "no heuristics" (heuristics deactivated. No parameter name to reserve.
+
+- heuristic 1 is a reimplementation of EPA approach, controlled by command line option -g . As this parameter is exactly the same as in EPA, we do not need to reserve a novel parameter name. "g" is already reserved.
+- heuristic 2 is a novel, faster alternative, search depth being controlled by option -G . We reserve parameter name "bigg" (read "big G").
+- heuristic 3 is a reimplementation of pplacer approach, however its parameters cannot be tuned via command-line. No parameter name to reserve.
+- heuristic 4 is, in fact, "no heuristics" (heuristics deactivated. No parameter name to reserve.
+
+attributing a parameter defining the heuristic will allow to test the influence of -g and -G parameters values (in heuristics 1 and 2 respectively), but also to produces statistics comparing EPA-ng to itself, in its different heuristics. 
 
 * **RAPPAS:** An alignment-free, phylo-kmer base method, working in two phases: database (DB) construction and placement itself. We reserve the name "rappas", then several steps have an influence on placements.
 
@@ -140,6 +143,7 @@ It offers 4 modes to accelerate placement via different heuristics. We reserved 
 * parameters related to phylo-kmer database itself: options -k and -o . We reserved the parameters "k" and "o".
 
 **At the end**, we reserved the following set of software name | parameter names:
+
 * epa | g
 * epang | h, g, bigg
 * rappas | red, ar, k, o
