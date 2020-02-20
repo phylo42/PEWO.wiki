@@ -15,7 +15,7 @@ It is built on *Snakemake* + *Miniconda3* and rely extensively on the *Bioconda*
 3. For developers, provide a basis to standardize phylogenetic placement evaluation and the establishement of benchmarks. PEWO aims to remove the hassle of re-implementing evaluation protocols that were described in anterior studies. In this regards, any phylogenetic placement developper is welcome to pull request new modules in PEWO repository or contact us for future support of their new productions.
 
 
-## Workflows currently implemented in PEWO :##
+## Workflows currently implemented in PEWO :
 
 ### *Node Distance (ND)* : 
 This standard procedure was introduced with EPA and reused in PPlacer and RAPPAS original manuscripts. The reference tree is pruned randomly. For each pruning the pruned leaves are placed and accuracy is evaluated as the number of nodes separating expected and observed placements.
