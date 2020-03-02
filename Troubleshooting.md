@@ -1,8 +1,10 @@
 # External packages issues
 
-### Issue: PEWO crashing after the 'taxit' command
+## Issue: 'taxit' command crashes
 
-This bug is related to the 'taxtastic' package, which is necessary to build pplacer 'reference packages'. It may appear when a local installation of 'pip3' is conflicting with the 'pip3' encapsulated in Anaconda environments. Unexpected interactions between local pip installation and Anaconda installation are a known issue in Anaconda.  
+This bug is related to the 'taxtastic' package, which is necessary to build pplacer 'reference packages'.
+
+It may appear when a local installation of 'pip3' is conflicting with the 'pip3' encapsulated in Anaconda environments. Unexpected interactions between local and Anaconda pip packages are a known issue in Anaconda, in particular when different versions of the same package are installed in both contexts.
 
 **Solution:**
 1. Remove the taxtastic package from your local 'pip3' packages :
@@ -17,7 +19,7 @@ pip3 unistall taxtastic
 pip3 install taxtastic
 ```
 
-### Issue: APPLES crashing during the Accuracy procedure
+## Issue: APPLES crashing during the Accuracy procedure
 
 Crashes can be experienced with APPLES 1.2.4, in particular when short alignments are produced by the accuracy procedure.
 ```
