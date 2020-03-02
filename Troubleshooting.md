@@ -17,10 +17,12 @@ pip3 unistall taxtastic
 pip3 install taxtastic
 ```
 
-### Issue: APPLES crashes
+### Issue: APPLES crashing during the Accuracy procedure
+
 Crashes can be experienced with APPLES 1.2.4, in particular when short alignments are produced by the accuracy procedure.
 ```
 #Crash example:
+
   File "miniconda3/envs/PEWO/bin/run_apples.py", line 48, in runquery
     jplace["placements"][0]["p"] = [alg.placement(criterion_name)]
   File "miniconda3/envs/PEWO/lib/python3.6/site-packages/apples/Algorithm.py", line 36, in placement
