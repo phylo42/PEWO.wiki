@@ -1,6 +1,4 @@
 # PEWO: "Placement Evaluation WOrkflows"
-## Contacts
-B Linard, N Romashchenko, F Pardi, E Rivals
 
 ## Overview
 PEWO compiles a set of worflows dedicated to the evaluation of phylogenetic placement algorithms and their software implementation. It focuses on reporting placement accuracy under different conditions and associated computational costs.
