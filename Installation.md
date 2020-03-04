@@ -12,7 +12,7 @@ PEWO will basically look for the commands 'git' and 'conda'. Not finding these c
 
 Download PEWO:
 ```
-git clone --recursive --recursive https://github.com/phylo42/PEWO.git 
+git clone --recursive https://github.com/phylo42/PEWO.git 
 cd PEWO
 ```
 
