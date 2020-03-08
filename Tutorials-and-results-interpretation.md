@@ -16,7 +16,7 @@ This examples is a short introduction to how PEWO can be configured and which re
 
 ### a) Run the example
 
-Execute commands of `directory example/1_fast_test_of_accuracy_procedure/README.md` .
+Execute commands of directory `example/1_fast_test_of_accuracy_procedure/README.md` .
 It requires around 15 min of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 4Gb of RAM.
 
 ### b) Raw results
@@ -56,6 +56,31 @@ summary_plot_ND_pplacer.svg
 These plots are dynamically generated. The number of plotted values is actually depending on the combinations and number of parameter that were setup by the user in PEWO config file. In the current example, only 1 value per software is plot (value measured for default parameters of the tested methods). More informative plots exploring more parameter combinations are explored in following examples.
 
 ## Example 2 : Placement accuracy for a bacterial taxonomy <a name="example2"></a>
+
+When one possess a reference taxonomy and aims for species identifications based on this tree, phylogenetic placement is one of the possible solutions. Today, several methods are available and are based on different approaches. This example shows how to use PEWO to evaluate the accuracy of different methods and different parameter combinations per methods, using the same reference tree. 
+
+Here the reference is a tree based on 16S RNA sequences for a broad range of bacterial orders. It contains 150 taxa. EPA-ng, PPlacer and RAPPAS are tested, with 2 different values tested for each of their respective parameters.
+
+### a) How the experiment was set
+
+A pre-filled PEWO configuration can be found in `example/2_placement_accuracy_for_a_bacterial_taxonomy/config.yaml`. Below are listed the fields which are important in the current example.
+
+** Accuracy procedure configuration :**
+
+* **dataset_align** : path to the reference alignment `alignment_150.fasta`
+* **dataset_tree** : path to the reference tree RAxML_bipartitions.150.BEST.WITH`, which was build from the reference alignment
+* **test_soft** : phylogenetic placement software to test, here set to `[rappas,epang,pplacer,apples]` to test these 4 software.
+* **read_length** : set to `[150,300]` to measure accuracy for two read fragment lengths corresponding to current Illumina technologies. The reference alignment is based on a 1300 bp locus, a large number such as 10000 would used full length and not shorteer fragments.
+* **pruning_count** : defines the number of pruning experiment that will be run. To shorten the computations required by this example, only 10 prunings are set. Because prunings are done by random selection of a tree node and pruning of the corresponding subtree, a correct evalution would require at least 50, if not 100 prunings. Indeed, many prunings are necessary to produce pruning reflecting easy (just one leaf pruned) to hard (a large proportion of the tree is pruned) scenarios.
+
+** Per software configuration :**
+
+The following lines of the configuration file are used to setup parameter combinations tested for each software. 
+
+* **Epan-ng** : two heuristics are tested (`["h1","h2"]`) with one parameter and two values in each heuristic (`h1: g: [0.999,0.99999]` and `h2: G: [0.01,0.1]`). This will produce accuracy measurements for a total of 8 conditions: read_length (2) x heuristic (2) x parameter (1) x values (2)
+
+* **PPlacer** : three parameters are important for placement (`max-strikes`, `strike-box` and `max-pitches`) and two values are tested for each parameter ( `[6,24]`, `[3,12]` and `[40,160]`) respectively). This will produce accuracy measurements for a total of 16 conditions: read_length (2) x parameters (3) x values (2) .
+
 
 ## Example 3 : Placement accuracy for HIV genomes <a name="example3"></a>
 
