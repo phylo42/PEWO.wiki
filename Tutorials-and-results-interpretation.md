@@ -16,7 +16,7 @@ This examples is a short introduction to how PEWO can be configured and which re
 
 ### a) Run the example
 
-Execute commands of directory `example/1_fast_test_of_accuracy_procedure/README.md` .
+Execute commands of `example/1_fast_test_of_accuracy_procedure/README.md` .
 It requires around 15 min of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 4Gb of RAM.
 
 ### b) Raw results
@@ -57,15 +57,15 @@ These plots are dynamically generated. The number of plotted values is actually 
 
 ## Example 2 : Placement accuracy for a bacterial taxonomy <a name="example2"></a>
 
-When one possess a reference taxonomy and aims for species identifications based on this tree, phylogenetic placement is one of the possible solutions. Today, several methods are available and are based on different approaches. This example shows how to use PEWO to evaluate the accuracy of different methods and different parameter combinations per methods, using the same reference tree. 
+When one possess a reference taxonomy and aims for species identifications based on this tree, phylogenetic placement is one of the possible solutions. Today, several methods are available and are based on different approaches. This example shows how to use PEWO to evaluate the accuracy of different methods and different parameter combinations per methods, using the same reference tree. To do so, the "Accuracy" procedure is used.
 
 Here the reference is a tree based on 16S RNA sequences for a broad range of bacterial orders. It contains 150 taxa. EPA-ng, PPlacer and RAPPAS are tested, with 2 different values tested for each of their respective parameters.
 
-### a) How the experiment was set
+### a) Experimental setup
 
 A pre-filled PEWO configuration can be found in `example/2_placement_accuracy_for_a_bacterial_taxonomy/config.yaml`. Below are listed the fields which are important in the current example.
 
-** Accuracy procedure configuration :**
+**Accuracy procedure configuration :**
 
 * **dataset_align** : path to the reference alignment `alignment_150.fasta`
 * **dataset_tree** : path to the reference tree RAxML_bipartitions.150.BEST.WITH`, which was build from the reference alignment
@@ -73,14 +73,43 @@ A pre-filled PEWO configuration can be found in `example/2_placement_accuracy_fo
 * **read_length** : set to `[150,300]` to measure accuracy for two read fragment lengths corresponding to current Illumina technologies. The reference alignment is based on a 1300 bp locus, a large number such as 10000 would used full length and not shorteer fragments.
 * **pruning_count** : defines the number of pruning experiment that will be run. To shorten the computations required by this example, only 10 prunings are set. Because prunings are done by random selection of a tree node and pruning of the corresponding subtree, a correct evalution would require at least 50, if not 100 prunings. Indeed, many prunings are necessary to produce pruning reflecting easy (just one leaf pruned) to hard (a large proportion of the tree is pruned) scenarios.
 
-** Per software configuration :**
+**Per software configuration :**
 
 The following lines of the configuration file are used to setup parameter combinations tested for each software. 
 
-* **Epan-ng** : two heuristics are tested (`["h1","h2"]`) with one parameter and two values in each heuristic (`h1: g: [0.999,0.99999]` and `h2: G: [0.01,0.1]`). This will produce accuracy measurements for a total of 8 conditions: read_length (2) x heuristic (2) x parameter (1) x values (2)
+* **PPlacer** : three parameters are important for placement (`max-strikes`, `strike-box` and `max-pitches`) and two values are tested for each parameter ( `[6,24]`, `[3,12]` and `[40,160]`) respectively). This will produce accuracy measurements for a total of 16 conditions: read_length (2) x [ values (2) ^ parameters (3) ]
 
-* **PPlacer** : three parameters are important for placement (`max-strikes`, `strike-box` and `max-pitches`) and two values are tested for each parameter ( `[6,24]`, `[3,12]` and `[40,160]`) respectively). This will produce accuracy measurements for a total of 16 conditions: read_length (2) x parameters (3) x values (2) .
+* **Epan-ng** : two heuristics are tested (`["h1","h2"]`) with one parameter and two values in each heuristic (`h1: g: [0.999,0.99999]` and `h2: G: [0.01,0.1]`). This will produce accuracy measurements for a total of 8 conditions: read_length (2) x heuristic (2) x [ values (2) ^ parameter (1) ]
 
+* **Apples** : two parameters (`methods` and `criteria`) are tested for three different values (`[OLS,FM,BE]` and `[MLSE,ME,HYBRID]` respectively). This will produce accuracy measurements for a total of 18 conditions: read_length (2) x [ values (3) ^ parameter (2) ]
+
+* **RAPPAS** : contray to previous methods, it is an alignment-free approach which require 1st a database construciton, then the placements themselves. Database construction uses a method of ancestral states reconstruction, but default parameters are kept (`reduction: [0.99]` , `arsoft: [RAXMLNG]`). The experiment focuses on the effect of parameters `k` and `omega`, which defines how many phylo-kmers will be computed during dtabase construction. Two values are tested for each (`[7,8]` and `[1.5,2.0]` respectively). This will produce accuracy measurements for a total of 8 conditions: read_length (2) x [ values (2) ^ parameter (2) ]
+
+### b) Run the example
+
+Execute commands of `example/2_placement_accuracy_for_a_bacterial_taxonomy/README.md` .
+It requires around 4 hours of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 8Gb of RAM.
+
+### c) Result files
+
+Result files and their structure are identical to those decribed in example 1. 
+
+### d) Plots and interpretation
+
+Node Distance (ND) or (expected Node Distance) eND are metric describing a topological distance between the branch where the placement of a sequence was expected and the branch where the placement was observed. Results of our experiments can be visualy explored by opening the following plots:
+
+* PLOT 1 :
+* PLOT 2 :
+* PLOT 3 :
+* PLOT 4 :
+
+PLOT 1, 2 and 3: You will observe that EPA-ng, PPlacer and RAPPAS produced similar placement accuracy on this dataset. For EPA-ng and PPLacer, changes induced by parameters values are limited. In the case of RAPPAS, a k-mer size of 8 is necessary to produce comparable accuray (higer k-mer length = higher accuracy but heavier databases).
+
+[plots 1 t 3]
+
+PLOT 4 :In Apples, the ME method (Minimum Evolution) produce particularly inaccurate placements (y axis, 2nd line), whatever the tested criteria (x-axis).
+
+[plot apples]
 
 ## Example 3 : Placement accuracy for HIV genomes <a name="example3"></a>
 
