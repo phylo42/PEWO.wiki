@@ -111,11 +111,44 @@ PLOT 4 :In Apples, the ME method (Minimum Evolution) produce particularly inaccu
 
 [plot apples]
 
-## Example 3 : Placement accuracy for HIV genomes <a name="example3"></a>
+## Example 3: Placement accuracy for HIV genomes <a name="example3"></a>
 
-## Example 4 : Search for the most accurate taxonomic markers <a name="example4"></a>
+## Example 4: Search for the most accurate taxonomic markers <a name="example4"></a>
 
-## Example 5 : CPU/RAM requirements evaluation <a name="example5"></a>
+## Example 5: CPU/RAM requirements evaluation <a name="example5"></a>
 
-## Example 6 : Faster evaluation with Likelihood procedure <a name="example6"></a>
+## Example 6: LogLikelihood of modified trees <a name="example6"></a>
+This example introduces a different procedure of testing and comparing placement algorithms. For each query sequence, it produces a modified tree by extending the original tree with the placed sequence. To create a new node in the modified tree, the best placement according to a given software, is used. Then, the overall LogLikelihood of the modified tree is calculated. Afterward, LogLikelihood values of modified trees can be used to compare different placement algorithms.
 
+
+### a) Run the example
+
+Execute commands of `example/6_placement_likelihood/README.md`.
+
+### b) Raw results
+
+Node Distances measures for every query and for every tested conditions are in `likelihood.csv`.
+Below are 3 lines extracted from this file:
+
+software|ar|g|k|length|likelihood|mp|ms|o|pruning|query|red|sb
+---|---|---|---|---|---|---|---|---|---|---|---|---|
+epang||0.999||0|-39709.165||||0|8f43808640b0e835dfd588c7c30a955c78cf2252-17084050||
+pplacer||||0|-39707.929|40.0|6.0||0|8f43808640b0e835dfd588c7c30a955c78cf2252-17084050||3.0
+rappas|RAXMLNG||6.0|0|-39709.503|||1.5|0|8f43808640b0e835dfd588c7c30a955c78cf2252-17084050|0.99|
+
+
+### c) Summaries and plots
+For every software configuration, the mean LogLikelihood of modified trees is computed. In this example, the means of 1000 LogLikelihood values are taken, which is the number of sequences in the input dataset. Mean LogLikelihood can be used to compare different software configurations and parameter values. The values are stored in the following csv files:
+```
+summary_table_LL_rappas.csv
+summary_table_LL_pplacer.csv
+[...]
+```
+
+Also, these values are plotted for visual exploration of the results:
+```
+summary_plot_LL_rappas.svg
+summary_plot_LL_pplacer.svg
+[...]
+```
+These plots are dynamically generated. The number of plotted values depends on the combinations and the number of parameters that were setup by the user in the PEWO config file. More informative plots exploring more parameter combinations are explored in following examples.
