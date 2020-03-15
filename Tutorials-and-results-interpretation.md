@@ -100,15 +100,31 @@ Result files and their structure are identical to those decribed in example 1.
 Node Distance (ND) or (expected Node Distance) eND are metric describing a topological distance between the branch where the placement of a sequence was expected and the branch where the placement was observed. Results of our experiments can be visualy explored by opening the following plots:
 
 * PLOT 1 :
+
+
+
+
 * PLOT 2 :
 * PLOT 3 :
 * PLOT 4 :
 
-PLOT 1, 2 and 3: You will observe that EPA-ng, PPlacer and RAPPAS produced similar placement accuracy on this dataset. For EPA-ng and PPLacer, changes induced by parameters values are limited. In the case of RAPPAS, a k-mer size of 8 is necessary to produce comparable accuray (higer k-mer length = higher accuracy but heavier databases).
+**Plots comments**
 
-[plots 1 t 3]
+These plots are dynamically generated, with the following rules:
+* by default, tested read lengths are differented by gray boxes, one read length per line of gray boxes. Here r:150 and r:300 correspond to the read length requested in the configuration file.
+* to be comparable, plots of all tested software are using the same color scale.
+* when more than 3 parameters are tested, gray boxes are multiplied on gray boxes line (line is reserved for read length). Here, for pplacer we have 2 grey boxes per line. Top line of gray boxes is for 150bp read length, columns are for parameter 'mp' (max-pitches) and values mp=40 (column 1) and mp=160 (column 2). In each gray box you will find combinations of other parameters ('sb' for strike-box and 'ms' for max-strikes).
 
-PLOT 4 :In Apples, the ME method (Minimum Evolution) produce particularly inaccurate placements (y axis, 2nd line), whatever the tested criteria (x-axis).
+
+**Plots Interpretation**
+
+PLOT 1, 2 and 3: You will observe that EPA-ng, PPlacer and RAPPAS produced similar placement accuracy on this dataset. For EPA-ng and PPLacer, changes induced by parameters values are limited, but longer reads produce more accurate placement (somewhat expected, as they are more informative). 
+
+In the case of RAPPAS, a k-mer size of 8 or superior is necessary to produce comparable accuray (higher k-mer length = higher accuracy but heavier databases).
+
+With Apples, one method the ME criterion (Minimum Evolution) produces particularly inaccurate placements (y axis, 2nd line), whatever the tested method (x-axis, the different methods to measure distance in APPLES).
+
+
 
 [plot apples]
 
