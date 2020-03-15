@@ -99,14 +99,12 @@ Result files and their structure are identical to those decribed in example 1.
 
 Node Distance (ND) or (expected Node Distance) eND are metric describing a topological distance between the branch where the placement of a sequence was expected and the branch where the placement was observed. Results of our experiments can be visualy explored by opening the following plots:
 
-* PLOT 1 :
-
-
-
-
-* PLOT 2 :
-* PLOT 3 :
-* PLOT 4 :
+<p align="left">
+<img src="https://github.com/phylo42/PEWO/wiki/images/example_2/summary_plot_eND_epang_h1.svg" />
+<img src="https://github.com/phylo42/PEWO/wiki/images/example_2/summary_plot_eND_pplacer.svg" />
+<img src="https://github.com/phylo42/PEWO/wiki/images/example_2/summary_plot_eND_rappas.svg" />
+<img src="https://github.com/phylo42/PEWO/wiki/images/example_2/summary_plot_eND_apples.svg" />
+</p>
 
 **Plots comments**
 
@@ -129,6 +127,29 @@ With Apples, one method the ME criterion (Minimum Evolution) produces particular
 [plot apples]
 
 # Example 3: Placement accuracy for HIV genomes <a name="example3"></a>
+
+This examples describes results of the Accuracy procedure on a full viral genome. We advice that you read 1st the paragraph of example 2, which described in details how PEWO is configured.
+
+### a) Experimental setup
+
+Here the reference is a tree of 104 full HIV genomes (~9kb) and includes most subtypes. EPA-ng is tested for two different heuristics (h1 and h2). RAPPAS is tested for two values of k and omega. Only a few prunign are launched and dozens of prunings would have been a better setup (but longer computations).
+
+### b) Results and interpretations
+
+The following plots are generated:
+<p align="left">
+<img src="https://github.com/phylo42/PEWO/wiki/images/example_3/summary_plot_eND_epang_h1.svg" />
+<img src="https://github.com/phylo42/PEWO/wiki/images/example_3/summary_plot_eND_epang_h2.svg" />
+<img src="https://github.com/phylo42/PEWO/wiki/images/example_3/summary_plot_eND_rappas.svg" />
+</p>
+
+* In this example, the heuristic 2 (slower) of EPA-ng performs better, when at least 10% of the top scoring tree branches are explored by the heuristic. 
+
+* RAPPAS comes second when considering k=8. k=_ç may perform better and PEWO could be relaunched after adding this values in its configuration file to verify if an accuracy similar to EPA-ng heuristic 1 could be achieved. Only computations related to k=9 would be launched and the results and plots would be automatically updated.
+
+* Finally, EPA-ng heuristic 1 (the fastest) shows the lowest performace. Lower values of the parameter 'g' could lead to better performance, and as in the case of RAPPAS, PEWO could be relaunched after modifying this parameter values in the configuration file. Only related computations would be launched and the results and plots would be automatically updated.
+
+* You can observe how different is the color scale compared to example 2 (above). PEWO plots are dynamically generated and the lowest/highest observed measures are used to determine this scale. Here the red color indicates the lowest summary scores, and should not be interpreted as low quality placements ! Actually, here every methods shows expected Node Distances below 3, meaning that over the 104 HIV genomes, on average, placement is <3 nodes away from the correct placement, which is pretty good !
 
 # Example 4: Search for the most accurate taxonomic markers <a name="example4"></a>
 
