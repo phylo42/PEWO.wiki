@@ -101,8 +101,17 @@ Node Distance (ND) or (expected Node Distance) eND are metric describing a topol
 
 <p align="left">
 <img src="https://github.com/phylo42/PEWO/wiki/images/example_2/summary_plot_eND_epang_h1.svg" />
+</p>
+
+<p align="left">
 <img src="https://github.com/phylo42/PEWO/wiki/images/example_2/summary_plot_eND_pplacer.svg" />
+</p>
+
+<p align="left">
 <img src="https://github.com/phylo42/PEWO/wiki/images/example_2/summary_plot_eND_rappas.svg" />
+</p>
+
+<p align="left">
 <img src="https://github.com/phylo42/PEWO/wiki/images/example_2/summary_plot_eND_apples.svg" />
 </p>
 
@@ -134,12 +143,19 @@ This examples describes results of the Accuracy procedure on a full viral genome
 
 Here the reference is a tree of 104 full HIV genomes (~9kb) and includes most subtypes. EPA-ng is tested for two different heuristics (h1 and h2). RAPPAS is tested for two values of k and omega. Only a few prunign are launched and dozens of prunings would have been a better setup (but longer computations).
 
-### b) Results and interpretations
+### b) Run the example
+
+Execute commands of `example/3_placement_accuracy_for_HIV_genomes/README.md` .
+It requires around 2 hours of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 8Gb of RAM.
+
+### c) Results and interpretations
 
 The following plots are generated:
 <p align="left">
 <img src="https://github.com/phylo42/PEWO/wiki/images/example_3/summary_plot_eND_epang_h1.svg" />
 <img src="https://github.com/phylo42/PEWO/wiki/images/example_3/summary_plot_eND_epang_h2.svg" />
+</p>
+<p align="left">
 <img src="https://github.com/phylo42/PEWO/wiki/images/example_3/summary_plot_eND_rappas.svg" />
 </p>
 
@@ -154,6 +170,62 @@ The following plots are generated:
 # Example 4: Search for the most accurate taxonomic markers <a name="example4"></a>
 
 # Example 5: CPU/RAM requirements evaluation <a name="example5"></a>
+
+When using phylogenetic placement for large datasets, on large trees or on a dily basis, one can be interested by the computational ressources necessary to compute these palcements. The 'resource' procedure of PEWO is designed to measure placement cost in terms of memory and CPU. 
+
+### a) Experimental setup
+
+In `config.yaml`, the setup for a 'resource' test is done in 2 step:
+
+* Prepare a query fasta file containing many query sequences to be placed on the selected reference tree. Of course, these reads have to align with the corresponding reference alignment (overlapping locus and gene). Set the path to this fasta file in the field `query_user`.
+
+* Choose the number of repeats. Each command-line necessary to placement, including compulsory pre-placement steps (ex: ancestral reconstruction and database build in rappas) will be launched with n repeats. Memory / CPU / time measures will be summarized as means of  these repeats.
+
+* Configure which placement software , which parameters and which parameter values are tested. Every combination will be repeated n times.
+
+### b) Run the example
+
+Execute commands of `example/5_CPU_RAM_requirements_evaluation/README.md` .
+It requires around 4 hours of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 8Gb of RAM.
+
+### c) Results and interpretation
+
+Raw measurement for each repeat and each command launched will be written in `working_directory/benchmark/` : 
+
+```
+#RAPPAS ancestral reconstruction
+benchmarks/0_red0.99_arRAXMLNG_ansrec_benchmark.tsv
+#RAPPAS DB build
+benchmarks/0_k8_o2.0_red0.99_arRAXMLNG_rappas-dbbuild_benchmark.tsv
+#RAPPAS placement
+benchmarks/0_length0_k8_o2.0_red0.99_arRAXMLNG_rappas-placement_benchmark.tsv
+
+#Reads alignments prior to placement
+benchmarks/0_length0_hmmer-align_benchmark.tsv
+#EPA-ng placement
+benchmarks/0_length0_g0.99999_epang-h1-placement_benchmark.tsv
+[...]
+```
+Means of repeats are then computed and reported in the file `resources.tsv`.
+It contains the following columns:
+
+column | description
+ --- | --- 
+ s | CPU seconds
+ h.m.s | wall clock hour.minute.seconds
+ max_rss | Peek of total memory actually held in RAM for a process. RSS can be misleading, because it reports the total all of the shared libraries that the process uses, even though a shared library is only loaded into memory once regardless of how many processes use it.
+ max_vms | Peek of total accessible address space of a process. This size also includes memory that may not be resident in RAM like mallocs that have been allocated but not written to. VSS is of very little use for determing real memory usage of a process.
+ max_uss | Peek of total private memory for a process, i.e. that memory that is completely unique to that process. USS is an extremely useful number because it indicates the true incremental cost of running a particular process. When a process is killed, the USS is the total memory that is actually returned.
+ max_pss | PSS differs from RSS in that it reports the proportional size of its shared libraries. PSS is a very useful number because when the PSS for all processes in the system are summed together, that is a good representation for the total memory usage in the system. 
+ io_in | input volume
+ io_out | output volume
+ mean_load | infrastructure load
+ repeat | repeat number
+ operation | name of the operation (rappas-db-build, rappas-placement, epa-ng ...)
+ all other columns | Columns parameters requested in the configuration file, one per column. The structure is identical to the one described in example 1.
+
+Ressources themselves are measured via the snakemake benchmarks command. For information, we noticed that the io_in and io_out fields can be buggy. They should be interpreted with caution.
+
 
 # Example 6: LogLikelihood of modified trees <a name="example6"></a>
 This example introduces a different procedure of testing and comparing placement algorithms. For each query sequence, it produces a modified tree by extending the original tree with the placed sequence. To create a new node in the modified tree, the best placement according to a given software, is used. Then, the overall LogLikelihood of the modified tree is calculated. Afterward, LogLikelihood values of modified trees can be used to compare different placement algorithms.
