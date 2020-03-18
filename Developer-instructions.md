@@ -19,7 +19,7 @@ Current PEWO source tree:
   |
   |_ envs               conda environment definitions
   |
-  |_ modules            snakemake rules
+  |_ rules              snakemake rules
   |  |_alignment        rules calling alignment software
   |  |_op               rules of other operations (pruning, stats, plots...)
   |  |_placement     *  rules calling placement softwares
@@ -41,7 +41,7 @@ Current PEWO source tree:
 
 * New PEWO functionalities are to be coded in **python 3**.
 
-* **snakemake rules** will be placed in `modules/`  and **python 3 packages** in `pewo/`.
+* **snakemake rules** will be placed in `rules/`  and **python 3 packages** in `pewo/`.
 
 * The **`script/` diretory** is intended to rapidly import existing **piece of code that were initally written in different languages**. For instance, tree pruning functions were initially coded in java (repository [PEWO_java](https://github.com/blinard-BIOINFO/PEWO_java) and are currently compiled and installed in `scripts/java/`. But **with time**, these functions will ultimately be **rewritten in pure python** and moved to a `pewo/`.
 
@@ -233,14 +233,13 @@ config_apples:
 Here we explicitely write that "apples" placements will depend on a "methods" and "criteria", and they accepts a precise set of values. Future user can get an on which parameters can be tested just by reading the `config.yaml` file.
  
 
-### 3) Snakemake rule 
+### Snakemake rule 
 
-Now that names are reserved for your placement software and that the config file can be used to set which values can be testes, it is time to build a Snakemake rule automatizing the launch of APPLES in the different PEWO workflows.
+Now that names are reserved for your placement software and that the config file can be used to set which values can be tested, it is time to build a Snakemake rule automatizing the launch of APPLES in the different PEWO workflows. `pewo/templates.py` provides general functions to generate output file names produced by these workflows. To incorporate your software in PEWO, you need to update some of these functions.
 
-**First, register the reserved names**
+#### Register software
 
-In python file `pewo/software.py`, add a line corresponding to your reserved name in class PlacementSoftware with the following template (respect the UPPERCASE = "lowercase" approach):
-:
+Add your software to `pewo/software.py` (respect the UPPERCASE = "lowercase" approach):
 
 ```
 class PlacementSoftware(Enum):
@@ -250,16 +249,48 @@ class PlacementSoftware(Enum):
     APPLES = "apples"
 ```
 
-In python file `pewo/templates.py`, locate function get_output_template_args(). Add the association between "human-readable" parameter names (config.yaml file) and "reserved" parameters names.
+#### Update pewo/templates.py
+
+You need to update a few functions in this file.
+
+First, we need to describe the name convention for new files produced by software. Each run of software normally takes _a query_ and a set of _parameters_ as input, and produces an _output file_. In PEWO, we use the following name convention for output files:
+
+```SOFTWARE/Run/CommonArg1_CommonArg2{value}_..._SpecificArg1{value}_SpecificArg2{value}_SOFTWARE.EXTENSION```
+
+`get_output_template_args` describes software arguments used to form a run of software, and how to retrieve them from the human-readable config representation. By default, every run takes common arguments (see `get_common_template_args`) and software-specific arguments, added to the common ones. Add specific arguments related to your software, like in the example below:
 
 ```python
-if software == PlacementSoftware.EPA:
-     template_args["gepa"] = config["config_epa"]["G"]
-[...]
-elif software == PlacementSoftware.APPLES:
-     template_args["m"] = config["config_apples"]["methods"]
-     template_args["c"] = config["config_apples"]["criteria"]
+
+def get_output_template_args(config: Dict, software: PlacementSoftware, **kwargs) -> Dict[str, Any]:
+    if software == PlacementSoftware.EPA:
+    # ...
+    elif software == PlacementSoftware.APPLES:
+        template_args["meth"] = config["config_apples"]["methods"]
+        template_args["crit"] = config["config_apples"]["criteria"]
+
+        # Add other arguments here if needed. Note that you can create a new name convention 
+        # for the arguments here, or just use the same one used in the config:
+        #
+        # template_args.update(config["config_apples"])
 ```
+
+After, you need to update `get_queryname_template` which generate a name for every unique combination of software parameters:
+
+```python
+def get_queryname_template(config: Dict, software: PlacementSoftware, **kwargs) -> str:
+    # ...
+    if software == PlacementSoftware.EPA:
+    # ...
+    elif software == PlacementSoftware.APPLES:
+        return get_common_queryname_template(config) + "_meth{meth}_crit{crit}"
+```
+In this example, `meth` and `crit` are the keys of dictionary described in `get_output_template_args`.
+By updating and using these functions, you make the software satisfying the following name convention for output files (.jplace, .fasta, .align etc.):
+
+```CommonArg1_CommonArg2{value}_..._SpecificArg1{value}_SpecificArg2{value}_SOFTWARE.EXTENSION```
+
+Finally, we need to describe the directories
+
 
 Finally, create the placement rule itself. The way you design your rule will mostly depend on the algorithm behind your placement software. The following inputs/outputs are managed at PEWO level (see @results_structure):
 * input alignment
