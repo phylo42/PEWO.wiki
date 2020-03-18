@@ -339,7 +339,7 @@ rule placement_apples:
         """
         run_apples.py -s {input.r} -q {input.q} -t {input.t} -T 1 -m {wildcards.meth} -c {wildcards.crit} -o {output.jplace} &> {log}
         """
-
+```
 
 ### 4) Optional: visualisation 
 
