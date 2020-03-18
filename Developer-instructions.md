@@ -255,9 +255,9 @@ You need to update a few functions in this file.
 
 First, we need to describe the name convention for new files produced by software. Each run of software normally takes _a query_ and a set of _parameters_ as input, and produces an _output file_. In PEWO, we use the following name convention for output files:
 
-```SOFTWARE/Run/CommonArg1_CommonArg2{value}_..._SpecificArg1{value}_SpecificArg2{value}_SOFTWARE.EXTENSION```
+```SOFTWARE/CommonArg1/CommonArg2{value}/.../CommonArg1_CommonArg2{value}_..._SpecificArg1{value}_SpecificArg2{value}_SOFTWARE.EXTENSION```
 
-`get_output_template_args` describes software arguments used to form a run of software, and how to retrieve them from the human-readable config representation. By default, every run takes common arguments (see `get_common_template_args`) and software-specific arguments, added to the common ones. Add specific arguments related to your software, like in the example below:
+`get_output_template_args` describes software arguments used to form a run of software, and how to retrieve them from the human-readable config representation. By default, every run takes common arguments (referred to as CommonArgX in the example above, also see `get_common_template_args`) and software-specific arguments (referred to as SpecificArgX in the example). Add specific arguments related to your software, like in the example below:
 
 ```python
 
@@ -285,12 +285,22 @@ def get_queryname_template(config: Dict, software: PlacementSoftware, **kwargs) 
         return get_common_queryname_template(config) + "_meth{meth}_crit{crit}"
 ```
 In this example, `meth` and `crit` are the keys of dictionary described in `get_output_template_args`.
-By updating and using these functions, you make the software satisfying the following name convention for output files (.jplace, .fasta, .align etc.):
 
-```CommonArg1_CommonArg2{value}_..._SpecificArg1{value}_SpecificArg2{value}_SOFTWARE.EXTENSION```
+Also we need to describe output directory name, updating `get_experiment_dir_template`:
 
-Finally, we need to describe the directories
+```python
+def get_experiment_dir_template(config: Dict, software: PlacementSoftware, **kwargs) -> str:
+    # ...
+    if software == PlacementSoftware.EPA:
+    # ...
+    elif software == PlacementSoftware.APPLES:
+        # corresponds to 'workdir/APPLES/{pruning}/meth{meth}_crit{crit}/'
+        return os.path.join(software_dir, input_set_dir_template, "meth{meth}_crit{crit}")
+``` 
 
+After updating this, you will be able to use `get_output_template` to generate output file names for you rule (see the next section).
+
+#### Create a snakemake rule
 
 Finally, create the placement rule itself. The way you design your rule will mostly depend on the algorithm behind your placement software. The following inputs/outputs are managed at PEWO level (see @results_structure):
 * input alignment
