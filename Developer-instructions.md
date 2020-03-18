@@ -302,54 +302,43 @@ After updating this, you will be able to use `get_output_template` to generate o
 
 #### Create a snakemake rule
 
-Finally, create the placement rule itself. The way you design your rule will mostly depend on the algorithm behind your placement software. The following inputs/outputs are managed at PEWO level (see @results_structure):
+Finally, create the placement rule itself. The way you design the rule will mostly depend on the algorithm behind your placement software. The following inputs and outputs are managed at PEWO level (see @results_structure):
 * input alignment
 * input tree
 * input queries
 * input alignment+queries (via hmmalign)
 * output jplace
 
-You may need more than one rule, in particular if there is intermediary steps, like, in the case of RAPPAS, launching an extenral software of ancestral reconstruction and building a database.
+You may need more than one rule, in particular if there is intermediary steps, like, in the case of RAPPAS, launching an external software of ancestral reconstruction and building a database.
 
 In the case of APPLES, we have however a fast case as in a single command-line, we can set a) as input the alignment containing both reference alignment + queries aligned to it, and b) the output jplace result.
 
 The rule will follow the following template:
 
 ```python
-rule placement_mysoft:
+from pewo.templates import get_output_template, get_log_template
+
+rule placement_apples:
     input:
         # a function or list of files
         hmm = path_to_hmm_alignment,
         t = path_to_reference_tree
     output:
-        #a function returning list of expected outputs
-        out = _get_epa_placement_output()
+        # generate .jplace output file name based on the input parameters
+        jplace = get_output_template(config, PlacementSoftware.APPLES, "jplace")
     log:
-        #use this function
-        get_log_template(config, PlacementSoftware.EPA)
-    benchmark:
-        repeat(config["workdir"]+"/benchmarks/{pruning}_r{length}_g{gepa}_epa_benchmark.tsv", config["repeats"])
+        # generate a log file name based on the input parameters
+        get_log_template(config, PlacementSoftware.APPLES)
     version: "1.0"
     params:
-        #any parameters used in execution
-        maxp = ...
-        minlwr = ...
-        [...]
+        # any additional parameters if needed
+        # param1 = ...
+        # param2 = ...
     shell:
         # the command-line itself, generalised using previous fields
         """
-        raxmlHPC-SSE3 -f v \
-                      --epa-keep-placements={params.maxp} \
-                      --epa-prob-threshold={params.minlwr} \
-                      -G {wildcards.bigg} \
-                      -s {input.hmm} \
-                      -t {input.t} \
-                      &> {log}
+        run_apples.py -s {input.r} -q {input.q} -t {input.t} -T 1 -m {wildcards.meth} -c {wildcards.crit} -o {output.jplace} &> {log}
         """
-
-```
-
-
 
 
 ### 4) Optional: visualisation 
