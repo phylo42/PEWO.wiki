@@ -166,6 +166,26 @@ The following plots are generated:
 
 # Example 4: Search for the most accurate taxonomic markers <a name="example4"></a>
 
+Which phylogenetic placement accuracy can be expected for different reference phylogenies based on different taxonomic markers (16S, cox1) ? PEWO can highlight which locus will likely produce the best identifications under different approaches and answering such question is the topic of the current example.
+
+We possess a set of ~900 Coleopteran full mitochondria. With such a reference taxonomy, several markers genes are an option to future phylogenetic placements of metagenomic or metabarcoding data.  In particular, cox1, cytb, 16S and 12S are classical marker genes in these studies. But which marker will produce more accurate identifications with phylogenetic placement approaches ?
+
+### a) Experimental setup
+
+In this example, we built 4 reference phylogenies using ~900 complete mitochondrial genomes from Linard et al, 2018. For each phylogeny, we run the Accuracy procedure of PEWO and tested 3 software: EPA-ng, RAPPAS and PPlacer with default parameters and the supplementary condition of k=10 for RAPPAS.
+
+Results will be compared to determine which marker is potentially the best option for accurate placements.
+
+### b) Run the example
+
+Execute commands of `example/4_search_for_most_accurate_taxonomic_marker/README.md` .
+Each marker requires around 6 hours of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 8Gb of RAM.
+
+### c) Results and interpretation
+
+
+
+
 # Example 5: CPU/RAM requirements evaluation <a name="example5"></a>
 
 When using phylogenetic placement for large datasets, on large trees or on a dily basis, one can be interested by the computational ressources necessary to compute these palcements. The 'resource' procedure of PEWO is designed to measure placement cost in terms of memory and CPU. 
