@@ -138,11 +138,11 @@ This examples describes results of the [Accuracy procedure](https://github.com/p
 
 ### a) Experimental setup
 
-Here the reference is a tree of 104 full HIV genomes (~9kb) and includes most subtypes. EPA-ng is tested for two different heuristics (h1 and h2). RAPPAS is tested for two values of k and omega. Only a few prunign are launched and dozens of prunings would have been a better setup (but longer computations).
+Here the reference phylogeny contains 104 full HIV genomes (~9kb long) and includes most known subtypes. EPA-ng is tested for two different heuristics (h1 and h2). RAPPAS is tested for two values of k and omega. Only a few prunings are launched in this example and dozens of prunings would have been a better evaluation (but longer computations).
 
 ### b) Run the example
 
-Execute commands of `example/3_placement_accuracy_for_HIV_genomes/README.md` .
+Execute every command of `example/3_placement_accuracy_for_HIV_genomes/README.md` .
 It requires around 2 hours of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 8Gb of RAM.
 
 ### c) Results and interpretations
@@ -156,13 +156,13 @@ The following plots are generated:
 <img src="https://github.com/phylo42/PEWO/wiki/images/example_3/summary_plot_eND_rappas.svg" />
 </p>
 
-* In this example, the heuristic 2 (slower) of EPA-ng performs better, when at least 10% of the top scoring tree branches are explored by the heuristic. 
+* In this example, EPA-ng heuristic 2 (slower heuristic) shows the best accuracy when at least 10% of the top scoring tree branches are explored by the heuristic prior to local branch length optimisations. 
 
-* RAPPAS comes second when considering k=8. k=_ç may perform better and PEWO could be relaunched after adding this values in its configuration file to verify if an accuracy similar to EPA-ng heuristic 1 could be achieved. Only computations related to k=9 would be launched and the results and plots would be automatically updated.
+* RAPPAS comes second when considering k=8. With k=9 RAPPAS performs better.  Only computations related to k=9 would be launched by this longer example but adding k=10 in the configuration file and relaunching PEWO would launch supplementay computations and the plots would be automatically updated to test is equal accuracy can be attained in both software.
 
-* Finally, EPA-ng heuristic 1 (the fastest) shows the lowest performace. Lower values of the parameter 'g' could lead to better performance, and as in the case of RAPPAS, PEWO could be relaunched after modifying this parameter values in the configuration file. Only related computations would be launched and the results and plots would be automatically updated.
+* Finally, EPA-ng heuristic 1 (the fastest) shows the worst performace. Lower values of the parameter 'g' may lead to better performance, and as for RAPPAS and k=10, PEWO could be relaunched after modifying this parameter values in the configuration file. Only related computations would be launched and the results and plots would be automatically updated.
 
-* You can observe how different is the color scale compared to example 2 (above). PEWO plots are dynamically generated and the lowest/highest observed measures are used to determine this scale. Here the red color indicates the lowest summary scores, and should not be interpreted as low quality placements ! Actually, here every methods shows expected Node Distances below 3, meaning that over the 104 HIV genomes, on average, placement is <3 nodes away from the correct placement, which is pretty good !
+* Please note how different the color scale is when compared to [example 2](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation#example_2). PEWO plots are dynamically generated and the lowest/highest observed measures are used to determine this scale. Here the red color indicates the lowest scores, and should not be interpreted as low quality placements ! Actually, here every methods shows expected Node Distances below 3, meaning that over the 104 HIV genomes, on average, placement is <3 nodes away from the correct placement, which is pretty good !
 
 # Example 4: Search for the most accurate taxonomic markers <a name="example4"></a>
 
