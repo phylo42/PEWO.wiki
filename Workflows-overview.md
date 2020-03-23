@@ -52,7 +52,7 @@ Operations can be grouped into 4 categories:
 <img width="70%" src="https://github.com/phylo42/PEWO/wiki/images/likelihood_annotated.svg" />
 </p>
 
-# Ressources workflow (RES)
+# Resources workflow (RES)
 
 CPU and peek RAM consumption are measured for operations that are compulsory to pylogenetic placement, which includes alignment in alignment-based methods and ancestral state reconstruction + database build in alignment-free methods. This procedure mostly intend to evaluate the scalability of the methods, as punctual analyses or routine placement of large sequence volumes do not induce the same constraints. Resource consumption is measured via the *benchmark* tools integrated in Snakemake.
 
