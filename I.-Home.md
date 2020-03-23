@@ -11,7 +11,7 @@ It is built on Snakemake + Miniconda3 and rely extensively on the Bioconda and C
 
 * Given a particular software/algorithm, empirically explore which sets of parameters produces the most accurate placements and for which computational costs. This can be particularly useful when huges volume of sequences are to be placed and one may need to consider a balance between accuracy and scalability (CPU/RAM limitations).
 
-* For developers, provides a basis to standardize phylogenetic placement evaluation and the establishement of benchmarks. PEWO aims to remove the hassle of re-implementing evaluation protocols that were described in anterior studies. In this regards, any phylogenetic placement developper is welcome to pull request new modules in PEWO repository or contact us for future support of their new productions.
+* For developers, provides a basis to standardize phylogenetic placement evaluation and the establishement of benchmarks. PEWO aims to remove the hassle of re-implementing evaluation protocols that were described in anterior studies. In this regards, any phylogenetic placement developper is welcome to pull new modules in PEWO repository or contact us for future support of their new productions. In this regards, PEWO aims to be a community effort.
 
 ## Software currently supported by PEWO.
 
