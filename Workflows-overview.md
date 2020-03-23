@@ -5,11 +5,30 @@ It is built on *Snakemake* + *Miniconda3* and rely extensively on the *Bioconda*
 
 # Accuracy workflow (AC)
 
-It uses 2 metrics: 
-* *Node Distance (ND* : A topological ditance, which evaluate placement accuracy by measuring, for each query sequence, the number of nodes seperating the branch acssociated to the __expected__ placement and the __observed__ placement 
-* *Expected Node Distance (eND)* : An improved version of ND, which takes into account placement weights (e.g. Likelihood Weight Ratios, see documentation).
+This standard procedure was introduced with EPA (Berger et al, 2010) and reused in PPlacer and RAPPAS original manuscripts (Matsen et al, 2011 ; Linard et al, 2019). 
 
-This standard procedure was introduced with EPA and reused in PPlacer and RAPPAS original manuscripts. The reference tree is pruned randomly. For each pruning, the __expected__ placement is the branch from wich the subtree was pruned. Pruned leaves are placed on the pruned tree, resulting to a set of __observed__ placements from which ND and eND can be computed.
+It aims to measure 2 topological metrics: 
+* **Node Distance (ND)** : evaluates placement accuracy by measuring, for each query sequence, the number of reference tree nodes separating the branch associated to the _expected_ placement and the _observed_ placement. 
+* **expected Node Distance (eND)** : An improved version of ND, which takes into account placement weights (e.g. Likelihood Weight Ratios, found in jplace files).
+
+Briefly, in each pruning the reference tree is pruned by random selection of an internal node and removal of the corresponding subtree. Pruned leaves are used as query sequences, and it is expected that they place on the pruned branch where was initially attached the pruned subtree. For each query, the _expected_ placement is this latter branch and the _observed_ placement is the actual placement. From these 2 branches ND and eND can be computed.
+
+Below is a detailed example of the Snakemake workflow that is generated in [tutorials, example 2](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation#example2). To display a smaller graph, the analysis is estricted to 2 prunings and default software parameters (such graph can be reproduced using the --dag option of Sankemake).
+
+<p align="center">
+<img src="https://github.com/phylo42/PEWO/wiki/images/accuracy_2pruning.svg" />
+</p>
+
+These operations can be grouped into 4 categories:
+
+* **Prunings :** The pruning themselves.
+* **Placements :** Various operations necessary to the placement of pruned leaves to the pruned trees, including pre-placement requirements (query to reference alignments, phylo-kmer database build...). Subgraph structures related to the tested software are hilighted in red. For instance, here alignment-based methods have in common alignment-related operations. Each block of placement operations is repeated for each pruning (in blue).
+* **Metrics :** Metric computations based on the jplace outputs of the different software for the different tested parameters. Produces output tsv tables outputs (see [tutorials](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation)).
+* **Plots :** Dynamic plot generation. Produces svg output images (see [tutorials](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation)).
+
+<p align="center">
+<img src="https://github.com/phylo42/PEWO/wiki/images/accuracy_2pruning_annotated.svg" />
+</p>
 
 # Likelihood Improvement workflow (LI)
  
