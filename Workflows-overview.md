@@ -13,7 +13,7 @@ It aims to measure 2 topological metrics:
 
 Briefly, in each pruning the reference tree is pruned by random selection of an internal node and removal of the corresponding subtree. Pruned leaves are used as query sequences, and it is expected that they place on the pruned branch where was initially attached the pruned subtree. For each query, the _expected_ placement is this latter branch and the _observed_ placement is the actual placement. From these 2 branches ND and eND can be computed.
 
-Below is a detailed example of the Snakemake workflow that is generated in [tutorials, example 2](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation#example2). To display a smaller graph, the analysis is estricted to 2 prunings and default software parameters (such graph can be reproduced using the --dag option of Sankemake).
+Below is a detailed example of the Snakemake workflow that is generated in [tutorials, example 2](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation#example2). To display a smaller graph, the analysis is restricted to 2 prunings and default software parameters (such graph can be reproduced using the --dag option of Sankemake).
 
 <p align="center">
 <img src="https://github.com/phylo42/PEWO/wiki/images/accuracy_2pruning.svg" />
@@ -32,7 +32,25 @@ These operations can be grouped into 4 categories:
 
 # Likelihood Improvement workflow (LI)
  
-Rapid evaluation of phylogenetic placements designed for developers and rapid evaluation of small changes in the code/algorithms. Following placement, a reoptimisation simply highlights better of worse results, in terms of likelihood changes.
+This procedure was developped for PEWO and proposes a rapid evaluation of phylogenetic placements. It is mostly designed for developers and rapid evaluation of small changes in the code/algorithms. Following placement, a reoptimisation simply highlights better of worse results, in terms of likelihood changes.
+
+Briefly, a set of query reads can be placed. For each placement (each query), the resulting jplace is read and a new tree aggregating reference tree + query is built and reoptimized under the same model of evolution. Likelihood gain or loss are then reported.
+
+Below is a detailed example of the Snakemake workflow that is generated in [tutorials, example 6](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation#example6). To display a smaller graph, the analysis is restricted to a single query (such graph can be reproduced using the --dag option of Sankemake).
+
+<p align="center">
+<img width="70%" src="https://github.com/phylo42/PEWO/wiki/images/likelihood.svg" />
+</p>
+
+Operations can be grouped into 4 categories:
+
+* **Placements :** Various operations necessary to the placement of pruned leaves to the pruned trees, including pre-placement requirements (query to reference alignments, phylo-kmer database build...). Subgraph structures related to the tested software are hilighted in red. For instance, here alignment-based methods have in common alignment-related operations. Each block of placement operations is repeated for each pruning (in blue).
+* **Likelihood computations :** Tree aggreagations and reoptimisations. Produces output tsv tables outputs (see [tutorials](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation)).
+* **Plots :** Dynamic plot generation. Produces svg output images (see [tutorials](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation)).
+
+<p align="center">
+<img width="70%" src="https://github.com/phylo42/PEWO/wiki/images/likelihood_annotated.svg" />
+</p>
 
 # Ressources workflow (RES)
 CPU and peek RAM consumption are measured for every steps required to operate a pylogenetic placement (including alignment in alignment-based methods and ancestral state reconstruction + database build in alignment-free methods). This procedure mostly intend to evaluate the scalability of the methods, as punctual analyses or routine placement of large sequence volumes do not induce the same constraints. 
