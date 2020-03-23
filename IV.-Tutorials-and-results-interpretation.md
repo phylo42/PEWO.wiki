@@ -183,7 +183,23 @@ Each marker requires around 6 hours of computation using 2 CPU cores (on a i7 2.
 
 ### c) Results and interpretation
 
+<p align="left">
+<img width="70%" src="https://github.com/phylo42/PEWO/wiki/images/Table_1.jpg" />
+</p>
 
+We compiled the results in the table above. In each line is reported one of the four different mitochondrial loci. Node Distance (ND and expected Node Distance (eND) are reported for each software. For RAPPAS, results are also reported for k=10, the phylo-kmer size for which similar (16S, cox1) or better (cytb) placement accuracies as observed. For each locus, the lowest observed eND (e.g., best accuracy) is highlighted in bold. 
+
+We can conclude the following :
+
+**!!!WARNING!!! These conclusions on this toy example where only 10 prunings were run required. They should be confirmed by a deeper Accuracy analysis based on 50 to 100 prunings.**
+
+* **If 12S is selected for species identification :** PPlacer or EPA-ng are the appropriate software. In this example, shows lower RAPPAS (eND=6.84 vs eND=4.52 and eND=4.87 for PPlacer and EPA-ng respectively). This can be explained by the fact that the reference alignment of this locus is very gappy, which is a problem for the k-mer based approach of RAPPAS when compared to alignment-based methods (Linard et al, 2019).
+
+* **If 16X is selected :** trends similar to 12S are observed. The 16S locus used in this example is shorter than the 12S, which may explain that placement based ono 16S are less accurate than with 12S. RAPPAS accuracy is more similar than in the 12S case.
+
+* **If cox1 is selected :** For every software the observed eND is almost twice the eND observed with 12S or 16S. The phylogeny build here from 900 Coleopteran mitochondria and for this locus appears to be less adapted to species identifications based on phylogenetic placements, despite the fact that this locus is almost twice the size of the 12S or 16S loci. A reason for this result could be invoked: the selected cox1 sequences show few sequence diversity and in the 900 species selection a few families are over-represented.
+
+* **If cytb is selected :** conclusion is similar to the cox1 example. Interestingly, RAPPAS appears to perform better than alignment-based software on this locus.
 
 
 # Example 5: CPU/RAM requirements evaluation <a name="example5"></a>
