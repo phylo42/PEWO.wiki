@@ -13,16 +13,6 @@ It is built on Snakemake + Miniconda3 and rely extensively on the Bioconda and C
 
 * For developers, provide a basis to standardize phylogenetic placement evaluation and the establishement of benchmarks. PEWO aims to remove the hassle of re-implementing evaluation protocols that were described in anterior studies. In this regards, any phylogenetic placement developper is welcome to pull request new modules in PEWO repository or contact us for future support of their new productions.
 
-## Procedures currently implemented in PEWO :
-
-* **Node Distance (ND)** : This standard procedure was introduced with EPA and reused in PPlacer and RAPPAS original manuscripts. The reference tree is pruned randomly. For each pruning the pruned leaves are placed and accuracy is evaluated as the number of nodes separating expected and observed placements.
-
-* **Expected Node Distance (eND)** : An improved version of ND, which takes into account placement weights (e.g. Likelihood Weight Ratios, see documentation).
-
-* **Likelihood Improvement (LI)** : Rapid evaluation of phylogenetic placements designed for developers and rapid evaluation of small changes in the code/algorithms. Following placement, a reoptimisation simply highlights better of worse results, in terms of likelihood changes.
-
-* **Resources (RES)** : CPU and peek RAM consumption are measured for every steps required to operate a pylogenetic placement (including alignment in alignment-based methods and ancestral state reconstruction + database build in alignment-free methods). This procedure mostly intend to evaluate the scalability of the methods, as punctual analyses or routine placement of large sequence volumes do not induce the same constraints.
-
 ## Software currently supported by PEWO.
 
 * EPA(RAxML) (Berger et al, 2010)
