@@ -53,4 +53,25 @@ Operations can be grouped into 4 categories:
 </p>
 
 # Ressources workflow (RES)
-CPU and peek RAM consumption are measured for every steps required to operate a pylogenetic placement (including alignment in alignment-based methods and ancestral state reconstruction + database build in alignment-free methods). This procedure mostly intend to evaluate the scalability of the methods, as punctual analyses or routine placement of large sequence volumes do not induce the same constraints. 
+
+CPU and peek RAM consumption are measured for operations that are compulsory to pylogenetic placement, which includes alignment in alignment-based methods and ancestral state reconstruction + database build in alignment-free methods. This procedure mostly intend to evaluate the scalability of the methods, as punctual analyses or routine placement of large sequence volumes do not induce the same constraints. Resource consumption is measured via the *benchmark* tools integrated in Snakemake.
+
+Below is a detailed example of the Snakemake workflow that is generated in [tutorials, example 5](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation#example5). To display a smaller graph, the analysis is restricted to only 2 parameter combinations for each tested software (such graph can be reproduced using the --dag option of Sankemake).
+
+<p align="center">
+<img src="https://github.com/phylo42/PEWO/wiki/images/resource.svg" />
+</p>
+
+Operations can be grouped into 4 categories:
+
+* **Placements :** Various operations necessary to the placement of pruned leaves to the pruned trees, including pre-placement requirements (query to reference alignments, phylo-kmer database build...). Subgraph structures related to the tested software are hilighted in red. For instance, here alignment-based methods have in common alignment-related operations. Each block of placement operations is repeated for each pruning (in blue).
+* **Plots & metrics :** Produces output tsv tables outputs using Sakemake benhcmark tools and dynamically generate plots from the results (see [tutorials](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation)).
+
+Plots focuses on the successive operations necessary to placements, which are different in alignment-based and alignment-free methods and how this difference impacts resources necessary to the analysis of a few samples or many samples on a daily basis. More precisely, the plot times for 1000 samples are computed as follows :
+
+* **RAPPAS (alignment-free) :** 1 ancestral reconstruction (ansrec) + 1 database build (rappas-dbbuild) + 1000 placements (rappas-placement)
+* **alignment-based methods :** 1000 alignments (hmmalign) + 1000 placements (epa, epang, pplacer or apples)
+
+<p align="center">
+<img src="https://github.com/phylo42/PEWO/wiki/images/resource_annotated.svg" />
+</p>
