@@ -42,7 +42,7 @@ Below is a detailed example of the Snakemake workflow that is generated in [tuto
 <img width="70%" src="https://github.com/phylo42/PEWO/wiki/images/likelihood.svg" />
 </p>
 
-Operations can be grouped into 4 categories:
+Operations can be grouped into 3 categories:
 
 * **Placements :** Various operations necessary to the placement of pruned leaves to the pruned trees, including pre-placement requirements (query to reference alignments, phylo-kmer database build...). Subgraph structures related to the tested software are hilighted in red. For instance, here alignment-based methods have in common alignment-related operations. Each block of placement operations is repeated for each pruning (in blue).
 * **Likelihood computations :** Tree aggreagations and reoptimisations. Produces output tsv tables outputs (see [tutorials](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation)).
@@ -62,7 +62,7 @@ Below is a detailed example of the Snakemake workflow that is generated in [tuto
 <img src="https://github.com/phylo42/PEWO/wiki/images/resource.svg" />
 </p>
 
-Operations can be grouped into 4 categories:
+Operations can be grouped into 2 categories:
 
 * **Placements :** Various operations necessary to the placement of pruned leaves to the pruned trees, including pre-placement requirements (query to reference alignments, phylo-kmer database build...). Subgraph structures related to the tested software are hilighted in red. For instance, here alignment-based methods have in common alignment-related operations. Each block of placement operations is repeated for each pruning (in blue).
 * **Plots & metrics :** Produces output tsv tables outputs using Sakemake benhcmark tools and dynamically generate plots from the results (see [tutorials](https://github.com/phylo42/PEWO/wiki/Tutorials-and-results-interpretation)).
