@@ -5,6 +5,10 @@ PEWO compiles a set of worflows dedicated to the evaluation of phylogenetic plac
 
 It is built on Snakemake + Miniconda3 and rely extensively on the Bioconda and Conda-forge repositories, making it portable to most OS supporting Python 3. A specific phylogenetic placement software can be evaluated by PEWO as long as it can be installed on said OS via conda.
 
+<p align="center">
+<img src="https://github.com/phylo42/PEWO/wiki/images/Figure_1_short.jpg" />
+</p>
+
 ## Main purposes of PEWO :
 
 * Evaluate phylogenetic placement accuracy, given a particular reference species tree (and corresponding reference alignment). For instance, one can run PEWO on different trees built for different taxonomic marker genes and explore which markers produce better placements.
