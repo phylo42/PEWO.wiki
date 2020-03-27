@@ -191,7 +191,7 @@ We compiled the results in the table above. In each line is reported one of the 
 
 We can conclude the following :
 
-**!!!WARNING!!! These conclusions on this toy example where only 10 prunings were run required. They should be confirmed by a deeper Accuracy analysis based on 50 to 100 prunings.**
+**!!!WARNING!!! These conclusions are based on a toy example where only 10 prunings were run. They should be confirmed by a deeper Accuracy analysis based on 50 to 100 prunings !**
 
 * **If 12S is selected for species identification :** PPlacer or EPA-ng are the appropriate software. In this example, shows lower RAPPAS (eND=6.84 vs eND=4.52 and eND=4.87 for PPlacer and EPA-ng respectively). This can be explained by the fact that the reference alignment of this locus is very gappy, which is a problem for the k-mer based approach of RAPPAS when compared to alignment-based methods (Linard et al, 2019).
 
