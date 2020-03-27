@@ -193,13 +193,13 @@ We can conclude the following :
 
 **!!!WARNING!!! These conclusions are based on a toy example where only 10 prunings were run. They should be confirmed by a deeper Accuracy analysis based on 50 to 100 prunings !**
 
-* **If 12S is selected for species identification :** PPlacer or EPA-ng are the appropriate software. In this example, shows lower RAPPAS (eND=6.84 vs eND=4.52 and eND=4.87 for PPlacer and EPA-ng respectively). This can be explained by the fact that the reference alignment of this locus is very gappy, which is a problem for the k-mer based approach of RAPPAS when compared to alignment-based methods (Linard et al, 2019).
+* **If 12S is selected for species identification :** PPlacer or EPA-ng are the appropriate software. In this example, RAPPAS shows lower accuracy (eND=6.84 vs eND=4.52 and eND=4.87 for PPlacer and EPA-ng respectively). This can be explained by a locus reference alignment which is very gappy. Indeed, high gap proportions are a problem in the 1st version of the k-mer based approach of RAPPAS (Linard et al, 2019).
 
-* **If 16X is selected :** trends similar to 12S are observed. The 16S locus used in this example is shorter than the 12S, which may explain that placement based ono 16S are less accurate than with 12S. RAPPAS accuracy is more similar than in the 12S case.
+* **If 16X is selected :** trends are similar to 12S. The 16S locus used in this example is shorter than the 12S, which may explain why placements are less accurate than with 12S. Interestingly, RAPPAS accuracy is closer to alignment-based methods (alignment is less gappy).
 
-* **If cox1 is selected :** For every software the observed eND is almost twice the eND observed with 12S or 16S. The phylogeny build here from 900 Coleopteran mitochondria and for this locus appears to be less adapted to species identifications based on phylogenetic placements, despite the fact that this locus is almost twice the size of the 12S or 16S loci. A reason for this result could be invoked: the selected cox1 sequences show few sequence diversity and in the 900 species selection a few families are over-represented.
+* **If cox1 is selected :** For every software the observed eND is almost twice the value observed with 12S or 16S. This locus appears to be less resolutive for a process of species identifications based on phylogenetic placements, despite the fact that this locus is almost twice the size of the 12S or 16S loci. A reason for this result could be invoked: the selected cox1 sequences show few sequence diversity, and in the 900 selected species represent only a few families -(some clades, homogeneous in terms of cox1 sequence, are over-represented).
 
-* **If cytb is selected :** conclusion is similar to the cox1 example. Interestingly, RAPPAS appears to perform better than alignment-based software on this locus.
+* **If cytb is selected :** conclusions are similar to the cox1 example. Interestingly, RAPPAS appears to perform better than alignment-based software on this particular locus.
 
 
 # Example 5: CPU/RAM requirements evaluation <a name="example5"></a>
@@ -257,7 +257,7 @@ column | description
  operation | name of the operation (rappas-db-build, rappas-placement, epa-ng ...)
  all other columns | Columns parameters requested in the configuration file, one per column. The structure is identical to the one described in example 1.
 
-Ressources themselves are measured via the snakemake benchmarks command. For information, we noticed that the io_in and io_out fields can be buggy. They should be interpreted with caution.
+Ressources themselves are measured via the snakemake benchmarks command. For information, we noticed that the io_in and io_out fields can be buggy (issue in Snakemake benchmarking methods?). They should be interpreted with caution.
 
 
 # Example 6: LogLikelihood of modified trees <a name="example6"></a>
