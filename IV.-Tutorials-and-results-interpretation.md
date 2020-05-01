@@ -14,7 +14,7 @@ This examples is a short introduction to how PEWO can be configured and which re
 
 ### a) Run the example
 
-Execute every commands of `example/1_fast_test_of_accuracy_procedure/README.md` .
+After PEWO installation, from the installation directory execute every commands of `example/1_fast_test_of_accuracy_procedure/README.md` .
 It requires around 15 min of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 4Gb of RAM.
 
 ### b) Raw results
@@ -88,7 +88,7 @@ The following lines of the configuration file are used to determine the paramete
 
 ### b) Run the example
 
-Execute every command of `example/2_placement_accuracy_for_a_bacterial_taxonomy/README.md` .
+After PEWO installation, from the installation directory execute every command of `example/2_placement_accuracy_for_a_bacterial_taxonomy/README.md` .
 It requires around 4 hours of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 8Gb of RAM.
 
 ### c) Result files
@@ -142,7 +142,7 @@ Here the reference phylogeny contains 104 full HIV genomes (~9kb long) and inclu
 
 ### b) Run the example
 
-Execute every command of `example/3_placement_accuracy_for_HIV_genomes/README.md` .
+After PEWO installation, from the installation directory execute every command of `example/3_placement_accuracy_for_HIV_genomes/README.md` .
 It requires around 2 hours of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 8Gb of RAM.
 
 ### c) Results and interpretations
@@ -178,7 +178,7 @@ Results will be compared to determine which marker is potentially the best optio
 
 ### b) Run the example
 
-Execute commands of `example/4_search_for_most_accurate_taxonomic_marker/README.md` .
+After PEWO installation, from the installation directory execute commands of `example/4_search_for_most_accurate_taxonomic_marker/README.md` .
 Each marker requires around 6 hours of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 8Gb of RAM.
 
 ### c) Results and interpretation
@@ -218,7 +218,7 @@ In `config.yaml`, the setup for a 'resource' test is done in 2 step:
 
 ### b) Run the example
 
-Execute commands of `example/5_CPU_RAM_requirements_evaluation/README.md` .
+After PEWO installation, from the installation directory execute commands of `example/5_CPU_RAM_requirements_evaluation/README.md` .
 It requires around 4 hours of computation using 2 CPU cores (on a i7 2.5GHz CPU) and 8Gb of RAM.
 
 ### c) Results and interpretation
@@ -266,7 +266,7 @@ This example introduces a different procedure of testing and comparing placement
 
 ### a) Run the example
 
-Execute commands of `example/6_placement_likelihood/README.md`.
+After PEWO installation, from the installation directory execute commands of `example/6_placement_likelihood/README.md`.
 
 ### b) Raw results
 
