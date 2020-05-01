@@ -3,7 +3,7 @@ PEWO compiles a set of workflows dedicated to the evaluation of phylogenetic pla
 
 Workflows are exploited in different evaluation **procedures** . Some procedures were initially described in some placement manuscript but without a public implementation. Some other procedures were developed in the context of PEWO.
 
-# Pruning-based accuracy evaluation(PAC)
+# Pruning-based accuracy evaluation (PAC)
 
 This standard procedure was introduced with EPA (Berger et al, 2010) and reused in PPlacer and RAPPAS original manuscripts (Matsen et al, 2011 ; Linard et al, 2019). 
 
@@ -32,7 +32,7 @@ Workflow operations can be grouped into 4 categories:
 <img src="https://github.com/phylo42/PEWO/wiki/images/accuracy_2pruning_annotated.svg" />
 </p>
 
-# Likelihood-based  accuracy  evaluation(LAC) 
+# Likelihood-based  accuracy  evaluation (LAC) 
  
 This procedure was developed for PEWO and proposes a rapid evaluation of phylogenetic placements. It is mostly designed for developers and as a faster alternative for evaluation of small changes in the code/algorithms (compared to the heavier PAC procedure). 
 
