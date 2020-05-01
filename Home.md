@@ -1,7 +1,7 @@
 # PEWO: "Placement Evaluation WOrkflows"
 
 ## Overview
-PEWO compiles a set of worflows dedicated to the evaluation of phylogenetic placement algorithms and their software implementation. It focuses on reporting placement accuracy under different conditions and associated computational costs.
+PEWO compiles a set of worflows dedicated to the evaluation of phylogenetic placement. It focuses on reporting placement accuracy and associated computational costs under different conditions. It can also be used as a tool for optimisation when different references phylogenies are considered for placement.
 
 It is built on Snakemake + Miniconda3 and rely extensively on the Bioconda and Conda-forge repositories, making it portable to most OS supporting Python 3. A specific phylogenetic placement software can be evaluated by PEWO as long as it can be installed on said OS via conda.
 
@@ -25,4 +25,4 @@ It is built on Snakemake + Miniconda3 and rely extensively on the Bioconda and C
 * RAPPAS (Linard et al, 2019)
 * APPLES (Balaban et al, 2019)
 
-Currently, (october 2019) there are no other implementations of phylogenetic placement algorithms. If you implement a new method, you are welcome to contact us for requesting future support or you can directly code a new snakemake module and contribute to PEWO via pull requests (see documentation for contribution rules).
+Currently, (march 2020 2019) there are no other implementations of phylogenetic placement algorithms. If you implement a new method, you are welcome to contact us for requesting future support or you can directly code a new snakemake module and contribute to PEWO via pull requests (see documentation for contribution rules).
