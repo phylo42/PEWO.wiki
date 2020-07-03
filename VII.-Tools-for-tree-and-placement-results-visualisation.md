@@ -32,15 +32,19 @@ A concrete example, placement results associated to pruning 0, using PPLACER, an
     \_ms6_sb3_mp40
       \_ 0_r300_ms6_sb3_mp40_pplacer.jplace
 ```
-To visualise the corresponding result, we will use iTol (but many other tools could be used, see next title).
-Go to https://itol.embl.de/upload.cgi and upload the jplace file you selected.
-By toggling the button associated to the "Datasets" -> "Phylogenetic placement" box on the right of the screen you will visualise both the reference tree and the placement results on the tree. 
+
+# Opening jplace files for results visualisation
+
+A rapid way to visualise placement results, is to use the online tool iTol.
+1. Go to https://itol.embl.de/upload.cgi and upload the jplace file you selected.
+2. By toggling the button associated to the "Datasets" -> "Phylogenetic placement" box on the right of the screen you will visualise both the reference tree and the placement results on the tree. 
 
 <p align="center">
 <img src="https://github.com/phylo42/PEWO/wiki/images/itol_visu.png" max-width:"50%" max-height:"50%" />
 </p>
 
-# Opening jplace files for results visualisation
+Many other tools could be used to visualise and explore the placement results, see next section.
+
 
 ## Graphical interfaces
 
