@@ -1,6 +1,4 @@
-# VII. Tree and placement results visualisation
-
-# The jplace format
+## The jplace format
 
 Most phylogenetic placements tools output their results using the "Jplace" JSON specification (FA. Matsen, 2012).
 
