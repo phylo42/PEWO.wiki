@@ -1,6 +1,4 @@
-# VII. Tree and placement results visualisation
-
-# The jplace format
+## The jplace format
 
 Most phylogenetic placements tools output their results using the "Jplace" JSON specification (FA. Matsen, 2012).
 
@@ -8,9 +6,11 @@ A jplace file is contains basically 2 informations:
 - a newick representation of the tree to which queries were placed (with added branch labels)
 - a table-like json representation of the information associated to each placement
 
+<p align="center">
+<img src="https://github.com/phylo42/PEWO/wiki/images/jplace_spec.png" max-width:"50%" max-height:"50%" />
+</p>
 
-
-Over the past years many tools have been developped to open and visualize the content of jplace files, both in terms of summarizing the placements statistics and in visualizing the tree itself decorated with placement results. 
+Over the past years many tools have been developed to open and visualize the content of jplace files, both in terms of summarizing the placements statistics and in visualizing the tree itself decorated with placement results. 
 
 ## Graphical interfaces
 
