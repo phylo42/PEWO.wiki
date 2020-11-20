@@ -56,7 +56,7 @@ Current PEWO source tree:
 
 ### 1) PEWO environment extension
 
-** Early development stages **
+**Early development stages**
 
 Before reaching the step of a published software, you are likely to use harcoded paths to your binary. Before launching PEWO workflow, load the PEWO environment, then add the path to your binary in PATH. For instance, APPLES main script can be targeted with:
 
@@ -65,7 +65,7 @@ conda activate PEWO
 export PATH=$PATH:/path/to/run_apples.py
 ```
 
-** Via software repositories **
+**Via software repositories**
 
 Some of the purpose of PEWO are to facilitate benchmarking with different genetic markers or test the latest phylogenetic placement solutions. Using PEWO and software repository combination will remove the hurdle of setup different software prior to the analyses themselves. 
 
@@ -114,10 +114,10 @@ After addition to PEWO, these names will be reserved, used throughout the workfl
 
 | category | rules | regexp | allowed | forbidden | already reserved in PEWO |
 |---|---|---|---|---|---|
-| software | lowercase, not numerical, no special characters  | [a-z]+ | mysoft | my_soft, Mysoft, mysoft1, my-soft, ... | epa, epang, pplacer, rappas, apples |
-| software parameter | lowercase,not numerical,no special characters | [a-z]+ | size, wx, l, p, set, ... | Size, w1, l-p, p-34, ... | g, h, bigg, ms, sb, mp, k, o, red, ar, m, c |
+| software | lowercase, not numerical, no special characters  | [a-z]+ | mysoft | my_soft, Mysoft, mysoft1, my-soft, ... | epa, epang, pplacer, rappas, apples, appspam |
+| software parameter | lowercase,not numerical,no special characters | [a-z]+ | size, wx, l, p, set, ... | Size, w1, l-p, p-34, ... | g, h, bigg, ms, sb, mp, k, o, red, ar, m, c, mode, w, pattern |
 
-Note that only software parameters having an impact on placement results deserves to be reserved. Parameters related for instance to verbosity, output/input formats, threads... have no impact and are parameters combinations that should not be tested in PEWO workflows.
+Note that only software parameters having an impact on placement results deserve to be reserved. Parameters related for instance to verbosity, output/input formats, threads... have no impact and are parameters combinations that should not be tested in PEWO workflows.
 
 **Some examples:**
 
@@ -127,22 +127,22 @@ The -g command-line matters define the proportion of branch that will be optimiz
 
 * **EPA-ng:** An alignment-based method. While the alignment method has an impact on placement, let's focus on the placement itself.
 
-It offers 4 modes to accelerate placement via different heuristics. We reserved the name "epang" and the parameter "h" (heuristic). Then: 
+It offers 4 modes, 3 of them being heuristics to accelerate placement. We reserved the name "epang" and the parameter "h" (heuristic). Then: 
 
 - heuristic 1 is a re-implementation of EPA approach, controlled by command line option -g . As this parameter is exactly the same as in EPA, we do not need to reserve a novel parameter name. "g" is already reserved.
 - heuristic 2 is a novel, faster alternative, search depth being controlled by option -G . We reserve parameter name "bigg" (read "big G").
-- heuristic 3 is a re-implementation of pplacer approach, however its parameters cannot be tuned via command-line. No parameter name to reserve.
+- heuristic 3 is a re-implementation of pplacer approach, however its parameters cannot be tuned via command-line. No parameter name is reserved.
 - heuristic 4 is, in fact, "no heuristics" (heuristics deactivated. No parameter name to reserve.
 
-attributing a parameter defining the heuristic will allow to test the impact of -g and -G parameters values (in heuristics 1 and 2 respectively), but also to produces statistics comparing EPA-ng to itself, in its different heuristics. 
+With this approach, we can test the impact of -g and -G parameters values (in heuristics 1 and 2 respectively), but also to produces statistics comparing EPA-ng to itself, in its different heuristics. 
 
 * **RAPPAS:** An alignment-free, phylo-kmer base method, working in two phases: database (DB) construction and placement itself.
 
 We reserve the name "rappas", but then several steps of its algorithm have an impact on its placements.
 
-* reference alignment columns filtering (has more impacts on a k-mer based approach): controlled by option --ratio-reduction. We reserved the parameter "red".
-* which software is used for ancestral reconstruction: controlled by option -b. But to be more explicit we associated and reserved the parameter name "ar".
-* parameters related to phylo-kmer database: options -k and -o . We reserved the parameter names "k" and "o".
+* reference alignment columns filtering (has impacts because this is a k-mer based approach): controlled by option --ratio-reduction. We reserved the parameter "red".
+* which software is used for ancestral reconstruction: controlled by option -b. But to be more explicit we associated and reserved the parameter name "ar". Note that in theory Phyml, RAxML, PaML should produce similar ancestral reconstruction as they are supposed to exploit the same algorithms, in theory. Still, some minor differences in implementation and heuristics may impact the results.
+* parameters related to phylo-kmer database construction: options -k and -o . We reserved the parameter names "k" and "o".
 
 **At the end**, we reserved the following set of "software name" | "parameter names" :
 
@@ -150,7 +150,7 @@ We reserve the name "rappas", but then several steps of its algorithm have an im
 * epang | h, g, bigg
 * rappas | red, ar, k, o
 
-** Adding APPLES **
+**Adding APPLES**
 
 APPLES provide two parameters which are important for placements:
 * weighted least squares methods, option -m , with possible values being "OLS", "FM" &"BE".
@@ -235,7 +235,10 @@ Here we explicitly write that "apples" placements will depend on a "methods" and
 
 ### Snakemake rule 
 
-Now that names are reserved for your placement software and that the config file can be used to set which values can be tested, it is time to build a Snakemake rule automatizing the launch of APPLES in the different PEWO workflows. `pewo/templates.py` provides general functions to generate output file names produced by these workflows. To incorporate your software in PEWO, you need to update some of these functions.
+Now names are reserved for your placement software and the config file can be used to set which values can be tested.
+It is now time to register your software in PEWO templates and build a Snakemake rule automatizing the launch of APPLES in the different PEWO workflows.
+
+`pewo/templates.py` provides general functions to generate output file names produced by these workflows. To incorporate your software in PEWO, update the following functions.
 
 #### Register software
 
@@ -302,7 +305,11 @@ After updating this, you will be able to use `get_output_template` to generate o
 
 #### Create a snakemake rule
 
-Finally, create the placement rule itself. The way you design the rule will mostly depend on the algorithm behind your placement software. The following inputs and outputs are managed at PEWO level (see @results_structure):
+**Most of your work is there: building a functional snakemake rule.**
+
+A good approach is to start from one one of the existing rules found in `rules/placement` . Just copy-paste a rule from an already supported software and adapt it to yours. 
+
+Create the placement rule itself. The way you design the rule will mostly depend on the algorithm behind your placement software. The following inputs and outputs are managed at PEWO level (see @results_structure):
 * input alignment
 * input tree
 * input queries
@@ -343,5 +350,62 @@ rule placement_apples:
 
 ### 4) Optional: visualisation 
 
+You may want to also modify a few R lines of code so that your software gets included in the plots generated at the end of each PEWO procedure.
 
-# Construction of new workflows
+Currently, there is one R script per PEWO procedure:
+
+* `scripts/R/eval_accuracy_plots.R` : generates PAC procedure plots 
+* `scripts/R/eval_likelihood_plots.R` : generates LAC procedure plots 
+* `scripts/R/eval_accuracy_plots.R` : generates RES procedure plots 
+ 
+For PAC and LAC, just add two lines in the header of the R script :
+
+```
+pplacer<-c("ms","sb","mp")
+rappas<-c("k","o","red","ar")
+[...]
+apples<-c("meth","crit")        # <-- added line
+
+soft_params<-list(
+    epa=epa,
+    pplacer=pplacer,
+    rappas=rappas,
+    [...]
+    apples=apples               # <-- added line
+)
+```
+
+For RES (resource evaluation), you need to consider a supplementary element: which analysis steps are required to actually produce some placements.
+While each step (alignment, database construction, placement itself) is measured and plotted independantly this script also generated plots combinig all steps.
+
+```
+pplacer<-c("ms","sb","mp")
+rappas<-c("k","o","red","ar")
+[...]
+apples<-c("meth","crit")        # <-- added line
+
+soft_params<-list(
+                    "hmm-align"=hmmbuild,
+                    "epa-placement"=epa,
+                    "pplacer-placement"=pplacer,
+                    "rappas-dbbuild"=rappasdbbuild,
+                    "rappas-placement"=rappasplacement,
+                    [...]
+                    "apples-placement"=apples               # <-- added line
+                )
+
+[...]
+
+analyses["pplacer"]<-c("hmmer-align", "pplacer-placement")
+analyses["rappas"]<-c("ansrec", "rappas-dbbuild","rappas-placement")
+analyses["apples"]<-c("hmmer-align", "apples-placement")                # <-- added line
+```
+
+
+# Building new procedures
+
+Building a new workflow is more complex task. This requires some understanding of SnakeMake as well as the python library backing PEWO pipelines.
+
+If you are motivated to build new procedures, fell free to try.
+
+Also, you are welcome to contact the authors for some support or for new cooperation. 
