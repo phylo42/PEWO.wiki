@@ -360,7 +360,7 @@ Currently, there is one R script per PEWO procedure:
  
 For PAC and LAC, just add two lines in the header of the R script :
 
-```
+```R
 pplacer<-c("ms","sb","mp")
 rappas<-c("k","o","red","ar")
 [...]
@@ -378,7 +378,7 @@ soft_params<-list(
 For RES (resource evaluation), you need to consider a supplementary element: which analysis steps are required to actually produce some placements.
 While each step (alignment, database construction, placement itself) is measured and plotted independantly this script also generated plots combinig all steps.
 
-```
+```R
 pplacer<-c("ms","sb","mp")
 rappas<-c("k","o","red","ar")
 [...]
@@ -400,6 +400,31 @@ analyses["pplacer"]<-c("hmmer-align", "pplacer-placement")
 analyses["rappas"]<-c("ansrec", "rappas-dbbuild","rappas-placement")
 analyses["apples"]<-c("hmmer-align", "apples-placement")                # <-- added line
 ```
+
+
+### 5) Merging to PEWO repository
+ 
+Once you are satisfied with your changes, you may want to push them to the main repository of PEWO so that all the community can start to benchmatk your tool.
+To do so:
+
+ * add your tool in the Circle CI (continuous integration) configuration. To do so, just add your tool in the config files `travis/tests/1_travis_accuracy_test/config.yaml`and `travis/tests/2_travis_likelihood_test/config.yaml`.
+ 
+ * These config files are identical to normal PEWO config files, just copy past what you already wrote  previously (see  "3) Configuration file" ).
+ 
+```yaml
+test_soft: [rappas, epa, epang, pplacer, apples]   #<--added ', apples' here
+
+[...]
+
+# added 'config_apples: [...]' block 
+config_apples:
+  methods: [OLS]
+  criteria: [MLSE]
+```
+ 
+ * Please restrain the analysis to a single parameter combination. The circle CI jobs have a time limit and will stop after 1 hour. In this example we restricted the test to a single method and criteria.
+  
+ * create a pull request to the parent PEWO repository, this will automatically launch minimal tests to verify that your changes did not introduce critical bugs in PEWO.
 
 
 # Building new procedures
