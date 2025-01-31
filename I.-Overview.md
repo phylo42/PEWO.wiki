@@ -24,5 +24,6 @@ It is built on Snakemake + Miniconda3 and rely extensively on the Bioconda and C
 * EPA-ng (Barbera et al, 2019)
 * RAPPAS (Linard et al, 2019)
 * APPLES (Balaban et al, 2019)
+* EPIK (Romashchenko et al, 2023)
 
-Currently, (march 2020 2019) there are no other implementations of phylogenetic placement algorithms. If you implement a new method, you are welcome to contact us for requesting future support or you can directly code a new snakemake module and contribute to PEWO via pull requests (see documentation for contribution rules).
+Currently, there are no other implementations of phylogenetic placement algorithms. If you implement a new method, you are welcome to contact us for requesting future support or you can directly code a new snakemake module and contribute to PEWO via pull requests (see documentation for contribution rules).
